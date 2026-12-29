@@ -3,1015 +3,1092 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AJ's Teh Tarik — Suntec City, Since 2002</title>
-
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
-
-  <!-- Refined Editorial Fonts: Playfair Display & Fraunces (serif) + DM Sans (clean sans) -->
+  <title>AJ's Teh Tarik | Suntec City Since 2002</title>
+  <!-- Google Fonts: Hand-drawn sketch feel + editorial serif & clean sans -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
-
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
       theme: {
         extend: {
           colors: {
-            cream: '#F9F4EC',
-            parchment: '#F2E8D8',
-            espresso: '#3B2314',
-            roast: '#4A2E1B',
-            caramel: '#B5813E',
-            gold: '#C99A4E',
-            taupe: '#6B5344',
-            borderWarm: '#E0D1BC',
+            cream: '#FAF5EC',
+            parchment: '#F3E9D7',
+            borderWarm: '#E3D3B8',
+            espresso: '#3B2418',
+            espressoDeep: '#26150C',
+            caramel: '#A66B38',
+            gold: '#C6923A',
           },
           fontFamily: {
-            display: ['"Playfair Display"', 'Fraunces', 'Georgia', 'serif'],
-            serif: ['Fraunces', '"Playfair Display"', 'Georgia', 'serif'],
-            sans: ['"DM Sans"', 'system-ui', 'sans-serif'],
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sketch: ['"Caveat"', 'cursive'],
+            sans: ['"Inter"', 'system-ui', 'sans-serif'],
           }
         }
       }
     };
   </script>
-
   <style>
-    :root {
-      --cream: #F9F4EC;
-      --parchment: #F2E8D8;
-      --espresso: #3B2314;
-      --roast: #4A2E1B;
-      --caramel: #B5813E;
-      --gold: #C99A4E;
-      --taupe: #6B5344;
-      --border-warm: #E0D1BC;
-    }
-
     body {
-      background-color: var(--cream);
-      color: var(--espresso);
-      font-family: 'DM Sans', system-ui, sans-serif;
+      background-color: #FAF5EC;
+      color: #3B2418;
       overflow-x: hidden;
     }
 
-    /* Gentle scroll-reveal animation */
-    .reveal {
-      opacity: 0;
-      transform: translateY(18px);
-      transition: opacity 0.8s cubic-bezier(0.25, 0.1, 0.25, 1),
-                  transform 0.8s cubic-bezier(0.25, 0.1, 0.25, 1);
-    }
-    .reveal.visible {
-      opacity: 1;
-      transform: translateY(0);
+    /* Gentle floating bob for AJ & Habibah characters */
+    @keyframes gentleBob {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
     }
 
-    /* Subtle photo frame hover zoom */
-    .photo-frame img {
-      transition: transform 0.75s cubic-bezier(0.25, 0.1, 0.25, 1);
-    }
-    .photo-frame:hover img {
-      transform: scale(1.025);
+    /* Subtle steam rise */
+    @keyframes steamRise {
+      0% { transform: translateY(0) scaleX(1); opacity: 0; }
+      35% { opacity: 0.45; }
+      100% { transform: translateY(-38px) scaleX(1.25); opacity: 0; }
     }
 
-    /* Dotted leader line for authentic kopitiam menu */
+    .steam-line {
+      animation: steamRise 3.2s ease-in-out infinite;
+    }
+
+    /* Scrollbar styling */
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #FAF5EC; }
+    ::-webkit-scrollbar-thumb { background: #CBB393; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #A66B38; }
+
+    /* Parchment scroll unfurl transition */
+    #menu-scroll-body {
+      max-height: 0px;
+      overflow: hidden;
+      transition: max-height 0.15s linear;
+    }
+
+    /* Dotted leader for menu items */
     .menu-leader {
+      border-bottom: 1.5px dotted rgba(59, 36, 24, 0.35);
       flex: 1;
-      border-bottom: 1.5px dotted rgba(181, 129, 62, 0.45);
-      margin: 0 0.5rem;
-      position: relative;
-      top: -4px;
+      margin: 0 0.5rem 0.25rem;
     }
 
-    /* Scrolled frosted cream navigation */
-    .nav-scrolled {
-      background-color: rgba(249, 244, 236, 0.94);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      border-bottom: 1px solid var(--border-warm);
+    /* Toast transition */
+    #toast-box {
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
     }
 
-    /* Ornamental corner SVG inside menu board */
-    .menu-corner {
-      position: absolute;
-      width: 28px;
-      height: 28px;
-      color: var(--gold);
-      pointer-events: none;
+    /* Milestone rising smoothly out of the coffee */
+    .cup-milestone {
+      transition: opacity 0.35s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+      transform: translateY(22px) scale(0.76);
     }
-
-    /* Custom subtle scrollbar */
-    ::-webkit-scrollbar {
-      width: 7px;
-    }
-    ::-webkit-scrollbar-track {
-      background: var(--cream);
-    }
-    ::-webkit-scrollbar-thumb {
-      background: #C9B398;
-      border-radius: 9999px;
-    }
-    ::-webkit-scrollbar-thumb:hover {
-      background: var(--caramel);
-    }
-
-    /* Interactive chip styling for recipe builder */
-    .choice-btn {
-      transition: all 0.2s ease;
-    }
-    .choice-btn.active {
-      background-color: var(--espresso);
-      color: var(--cream);
-      border-color: var(--espresso);
+    .cup-milestone.is-active {
+      opacity: 1;
+      transform: translateY(0) scale(1);
     }
   </style>
 </head>
-<body class="antialiased selection:bg-parchment selection:text-espresso">
-
-  <!-- 1. MINIMAL STICKY HEADER -->
-  <header id="navbar" class="fixed top-0 inset-x-0 z-40 transition-all duration-500">
-    <div class="max-w-6xl mx-auto px-5 sm:px-8 h-20 flex items-center justify-between">
-      <a href="#hero" id="nav-brand" class="font-display text-lg sm:text-xl font-semibold tracking-tight text-cream transition-colors duration-500">
+<body class="antialiased selection:bg-gold/25 selection:text-espresso">
+  <!-- Sticky Top Navigation -->
+  <header id="top-nav" class="fixed inset-x-0 top-0 z-50 transition-all duration-300">
+    <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
+      <a id="nav-brand" href="#hero" class="font-serif text-xl sm:text-2xl font-bold text-cream tracking-wide transition-colors">
         AJ’s Teh Tarik
       </a>
-
-      <nav id="nav-links" class="flex items-center gap-4 sm:gap-8 text-xs sm:text-sm font-medium text-cream/95 transition-colors duration-500">
-        <a href="#story" class="hover:opacity-70 transition-opacity">Story</a>
-        <a href="#owner" class="hover:opacity-70 transition-opacity">The Owner</a>
-        <a href="#menu" class="hover:opacity-70 transition-opacity">Menu</a>
-        <a href="#builder" class="hover:opacity-70 transition-opacity">Craft a Cup</a>
-        <a href="#visit" class="hidden sm:inline hover:opacity-70 transition-opacity">Visit</a>
+      <nav id="nav-links" class="hidden md:flex items-center gap-8 text-sm font-medium text-cream/90 transition-colors">
+        <a href="#story" class="hover:text-gold transition-colors">Our Story</a>
+        <a href="#owner" class="hover:text-gold transition-colors">Meet AJ</a>
+        <a href="#menu" class="hover:text-gold transition-colors">Menu</a>
+        <a href="#builder" class="hover:text-gold transition-colors">Make Your Own</a>
       </nav>
+      <a href="#menu" class="px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium bg-cream/90 text-espresso border border-borderWarm shadow-sm hover:bg-parchment transition-colors">
+        View Menu
+      </a>
     </div>
   </header>
 
-  <!-- 2. SCROLL-FADING FULL-VIEWPORT HERO -->
-  <section id="hero" class="relative min-h-[100svh] flex items-end overflow-hidden bg-espresso">
-    <!-- Fixed background image that smoothly fades on scroll -->
-    <div id="hero-bg" class="fixed inset-0 w-full h-[100svh] pointer-events-none will-change-[opacity,transform]" style="z-index: 0;">
-      <img
-        src="ajs-teh-tarik_kel_2208.jpg"
-        alt="AJ smiling outside AJ's Teh Tarik at Suntec City Mall holding a cup of teh tarik and a potato curry puff"
-        class="w-full h-full object-cover object-[center_20%] sm:object-[center_18%]"
-      />
-      <div class="absolute inset-0 bg-gradient-to-b from-espresso/45 via-transparent to-cream"></div>
-      <div class="absolute inset-0 bg-gradient-to-r from-espresso/45 via-espresso/10 to-transparent"></div>
-      <div class="absolute inset-x-0 bottom-0 h-56 bg-gradient-to-t from-cream via-cream/85 to-transparent"></div>
-    </div>
+  <!-- 1. HERO SECTION (Scroll-fading background photo) -->
+  <section id="hero" class="relative h-screen min-h-[600px] w-full overflow-hidden flex items-end">
+    <div id="hero-bg" class="absolute inset-0 bg-cover bg-center will-change-transform" style="background-image: url('ajs-teh-tarik_kel_2208.jpg');"></div>
+    <div class="absolute inset-0 bg-gradient-to-t from-espressoDeep/85 via-espressoDeep/35 to-espressoDeep/20"></div>
+    <div class="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-cream to-transparent"></div>
 
-    <!-- Hero Title Overlay -->
-    <div class="relative z-10 w-full max-w-6xl mx-auto px-6 sm:px-8 pb-16 sm:pb-24 pt-40">
-      <div class="max-w-2xl">
-        <p class="text-xs uppercase tracking-[0.24em] text-caramel font-semibold mb-3">
-          Suntec City Mall &bull; #B1-141 &bull; Since 2002
-        </p>
-        <h1 class="font-display text-4xl sm:text-6xl lg:text-7xl font-semibold tracking-tight text-espresso leading-[1.05]">
-          AJ’s Teh Tarik
-        </h1>
-        <p class="mt-4 text-base sm:text-lg text-roast/90 leading-relaxed max-w-lg">
-          Traditional hand-pulled tea, bold South Indian coffee, and flaky potato curry puffs served warm every day.
-        </p>
+    <div class="relative z-10 max-w-4xl mx-auto px-6 pb-20 sm:pb-24 text-center text-cream">
+      <p class="font-sketch text-2xl sm:text-3xl text-gold mb-2 tracking-wide">Suntec City Mall · #B1-141 · Since 2002</p>
+      <h1 class="font-serif text-5xl sm:text-6xl md:text-7xl font-bold leading-tight drop-shadow-sm">
+        Pulled with Heart,<br />Served with a Smile.
+      </h1>
+      <p class="mt-4 text-sm sm:text-base text-cream/90 max-w-xl mx-auto font-light leading-relaxed">
+        Five varieties of black tea dust, freshly ground ginger, South Indian filter coffee, and flaky potato curry puffs — poured fresh every single morning.
+      </p>
+      <div class="mt-8 flex flex-col items-center gap-2 opacity-90">
+        <span class="text-xs uppercase tracking-[0.2em] text-cream/80">Scroll into our cup</span>
+        <div class="w-5 h-8 rounded-full border-2 border-cream/70 flex justify-center pt-1.5">
+          <div class="w-1 h-2 bg-cream rounded-full animate-bounce"></div>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- MAIN CONTENT -->
-  <main class="relative z-10 bg-cream">
+  <!-- 2. TOP-DOWN SKETCH COFFEE CUP ZOOM (Floating History Inside the Drink) -->
+  <section id="cup-zoom" class="relative h-[260vh] bg-cream">
+    <div class="sticky top-0 h-screen w-full overflow-hidden flex flex-col items-center justify-center px-4">
+      <div class="text-center mb-4 transition-opacity duration-300" id="cup-heading">
+        <p class="font-sketch text-2xl text-caramel">Scroll down to look inside the cup</p>
+        <h2 class="font-serif text-3xl sm:text-5xl font-bold text-espresso">Two Decades in Every Pull</h2>
+      </div>
 
-    <!-- 3. OUR STORY SECTION (Two-Column Editorial Layout) -->
-    <section id="story" class="py-20 sm:py-28 border-b border-borderWarm/80">
-      <div class="max-w-6xl mx-auto px-6 sm:px-8">
-        <div class="grid md:grid-cols-12 gap-10 lg:gap-16 items-center">
-          <!-- Copy -->
-          <div class="md:col-span-6 space-y-5 reveal">
-            <span class="text-xs uppercase tracking-[0.22em] text-caramel font-semibold block">Our Story</span>
-            <h2 class="font-serif text-3xl sm:text-4xl font-medium text-espresso leading-snug">
-              Simple craft, honest prices, poured fresh every day.
-            </h2>
-            <p class="text-[15px] sm:text-base leading-[1.85] text-taupe">
-              AJ’s Teh Tarik opened its doors in <strong class="font-medium text-espresso">2002</strong> inside the old Carrefour hypermarket at Suntec City Mall before settling into its current basement kiosk at <strong class="font-medium text-espresso">#B1-141</strong>.
-            </p>
-            <p class="text-[15px] sm:text-base leading-[1.85] text-taupe">
-              Every cup of teh tarik is brewed from a <strong class="font-medium text-espresso">five-variety black tea dust blend</strong> and pulled by hand for a smooth, aromatic finish with velvety foam. Keeping prices friendly for the daily lunch crowd, it remains a beloved stop for office workers, regulars, and visitors across Singapore.
-            </p>
-          </div>
+      <!-- Hand-Drawn Top-Down Cup SVG -->
+      <div class="relative w-[310px] h-[310px] sm:w-[400px] sm:h-[400px] flex items-center justify-center">
+        <svg id="sketch-cup-svg" viewBox="0 0 400 400" class="w-full h-full will-change-transform drop-shadow-xl">
+          <defs>
+            <radialGradient id="teaLiquid" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#D7A167" />
+              <stop offset="55%" stop-color="#9A5B2C" />
+              <stop offset="100%" stop-color="#5B3118" />
+            </radialGradient>
+            <filter id="sketchWobble">
+              <feTurbulence type="fractalNoise" baseFrequency="0.025" numOctaves="2" result="noise" />
+              <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.2" />
+            </filter>
+          </defs>
 
-          <!-- Blended Storefront Photo -->
-          <div class="md:col-span-6 reveal">
-            <figure class="photo-frame rounded-2xl overflow-hidden bg-parchment/80 border border-borderWarm p-2.5 shadow-sm">
-              <div class="aspect-[4/3] w-full overflow-hidden rounded-xl">
-                <img
-                  src="ajs-teh-tarik-858d9ddc.webp"
-                  alt="The AJ's Teh Tarik storefront at Suntec City Mall basement"
-                  class="w-full h-full object-cover object-center"
-                />
-              </div>
-              <figcaption class="px-1.5 pt-3 pb-1 text-xs text-taupe">
-                The stall at Suntec City Mall, #B1-141.
-              </figcaption>
-            </figure>
-          </div>
+          <!-- Saucer -->
+          <circle cx="200" cy="200" r="186" fill="#F3E9D7" stroke="#3B2418" stroke-width="3" filter="url(#sketchWobble)" />
+          <circle cx="200" cy="200" r="168" fill="none" stroke="#CBB393" stroke-width="1.8" stroke-dasharray="8 6" />
+
+          <!-- Cup Handle -->
+          <path d="M335 178 C378 178, 378 222, 335 222" fill="none" stroke="#3B2418" stroke-width="12" stroke-linecap="round" filter="url(#sketchWobble)" />
+          <path d="M335 178 C372 178, 372 222, 335 222" fill="none" stroke="#FAF5EC" stroke-width="6" stroke-linecap="round" />
+
+          <!-- Outer Cup Rim -->
+          <circle cx="200" cy="200" r="142" fill="#FAF5EC" stroke="#3B2418" stroke-width="4" filter="url(#sketchWobble)" />
+
+          <!-- Liquid Surface -->
+          <circle cx="200" cy="200" r="126" fill="url(#teaLiquid)" stroke="#3B2418" stroke-width="2" />
+
+          <!-- Natural Static Crema & Micro-Bubbles (no spinning) -->
+          <g opacity="0.5">
+            <ellipse cx="200" cy="200" rx="116" ry="114" fill="none" stroke="#E8C99B" stroke-width="3" opacity="0.55" />
+            <ellipse cx="196" cy="198" rx="98" ry="96" fill="none" stroke="#F3E9D7" stroke-width="1.6" opacity="0.4" />
+            <!-- Soft foam clusters near the rim -->
+            <circle cx="132" cy="142" r="5" fill="#F6EBDC" opacity="0.7" />
+            <circle cx="141" cy="136" r="2.8" fill="#F6EBDC" opacity="0.6" />
+            <circle cx="268" cy="154" r="4.5" fill="#F6EBDC" opacity="0.65" />
+            <circle cx="274" cy="162" r="2.2" fill="#F6EBDC" opacity="0.5" />
+            <circle cx="256" cy="256" r="5.5" fill="#F3E9D7" opacity="0.55" />
+            <circle cx="146" cy="264" r="3.6" fill="#F3E9D7" opacity="0.6" />
+            <circle cx="122" cy="222" r="2.5" fill="#F6EBDC" opacity="0.5" />
+            <circle cx="282" cy="204" r="3.2" fill="#F6EBDC" opacity="0.45" />
+            <circle cx="204" cy="108" r="2.4" fill="#F6EBDC" opacity="0.55" />
+          </g>
+
+          <!-- Subtle depth shadow inside cup rim -->
+          <circle cx="200" cy="200" r="126" fill="none" stroke="#26150C" stroke-width="10" opacity="0.18" />
+        </svg>
+
+        <!-- Floating History Milestones Rising Out From Inside the Coffee -->
+        <div id="cup-milestone-1" class="cup-milestone absolute inset-0 flex flex-col items-center justify-center text-center px-8 pointer-events-none opacity-0">
+          <span class="font-sketch text-3xl text-cream drop-shadow">2002</span>
+          <h3 class="font-serif text-2xl sm:text-3xl font-bold text-cream drop-shadow">Where It All Began</h3>
+          <p class="text-xs sm:text-sm text-cream/95 mt-1 max-w-[230px] drop-shadow">AJ opened his very first drink stall inside Suntec City’s old Carrefour hypermarket.</p>
+        </div>
+
+        <div id="cup-milestone-2" class="cup-milestone absolute inset-0 flex flex-col items-center justify-center text-center px-8 pointer-events-none opacity-0">
+          <span class="font-sketch text-3xl text-cream drop-shadow">5 Blends</span>
+          <h3 class="font-serif text-2xl sm:text-3xl font-bold text-cream drop-shadow">No Shortcuts, Ever</h3>
+          <p class="text-xs sm:text-sm text-cream/95 mt-1 max-w-[230px] drop-shadow">A house blend of five black tea dusts from Kenya, Ceylon, Assam, Indonesia, and India.</p>
+        </div>
+
+        <div id="cup-milestone-3" class="cup-milestone absolute inset-0 flex flex-col items-center justify-center text-center px-8 pointer-events-none opacity-0">
+          <span class="font-sketch text-3xl text-cream drop-shadow">#B1-141</span>
+          <h3 class="font-serif text-2xl sm:text-3xl font-bold text-cream drop-shadow">A Daily Ritual</h3>
+          <p class="text-xs sm:text-sm text-cream/95 mt-1 max-w-[230px] drop-shadow">Office workers, regulars, and curious travellers stop by for froth-topped teh tarik and warm puffs.</p>
+        </div>
+
+        <div id="cup-milestone-4" class="cup-milestone absolute inset-0 flex flex-col items-center justify-center text-center px-8 pointer-events-none opacity-0">
+          <span class="font-sketch text-3xl text-cream drop-shadow">Today</span>
+          <h3 class="font-serif text-2xl sm:text-3xl font-bold text-cream drop-shadow">Giving Back Together</h3>
+          <p class="text-xs sm:text-sm text-cream/95 mt-1 max-w-[230px] drop-shadow">Still family-run, still pulled high, and always dedicated to giving back to society.</p>
         </div>
       </div>
-    </section>
 
-    <!-- 4. MEET THE OWNER — AJ -->
-    <section id="owner" class="py-20 sm:py-28 bg-parchment/60 border-b border-borderWarm/80">
-      <div class="max-w-5xl mx-auto px-6 sm:px-8">
-        <div class="max-w-2xl mb-12 sm:mb-14 reveal">
-          <span class="text-xs uppercase tracking-[0.22em] text-caramel font-semibold block mb-3">Meet the Owner</span>
-          <h2 class="font-serif text-3xl sm:text-4xl font-medium text-espresso leading-snug">
-            The man behind the pull—AJ &amp; his wife, Habibah.
-          </h2>
-        </div>
+      <!-- Subtle Progress Dots -->
+      <div class="flex items-center gap-2 mt-6">
+        <span class="cup-dot w-2 h-2 rounded-full bg-espresso/25 transition-all"></span>
+        <span class="cup-dot w-2 h-2 rounded-full bg-espresso/25 transition-all"></span>
+        <span class="cup-dot w-2 h-2 rounded-full bg-espresso/25 transition-all"></span>
+        <span class="cup-dot w-2 h-2 rounded-full bg-espresso/25 transition-all"></span>
+      </div>
+    </div>
+  </section>
 
-        <!-- Wide Montage Frame -->
-        <div class="mb-14 sm:mb-16 reveal">
-          <figure class="photo-frame rounded-2xl overflow-hidden bg-cream border border-borderWarm p-2.5 shadow-sm">
-            <div class="aspect-[16/9] w-full overflow-hidden rounded-xl">
-              <img
-                src="ajs-teh-tarik-triple-montage-2.avif"
-                alt="AJ holding a cup of tea, close-up of frothy teh tarik, and a flaky potato curry puff pulled open"
-                class="w-full h-full object-cover object-center"
-              />
-            </div>
-            <figcaption class="px-2 pt-3 pb-1 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 text-xs text-taupe">
-              <span>AJ at the counter, freshly pulled teh tarik, and a spiced potato curry puff.</span>
-              <span class="font-serif italic text-roast">Pulled with warmth since 2002.</span>
-            </figcaption>
-          </figure>
-        </div>
-
-        <!-- Editorial Highlights -->
-        <div class="grid sm:grid-cols-2 gap-x-12 gap-y-10 reveal">
-          <article class="space-y-2.5 border-t border-borderWarm pt-6">
-            <h3 class="font-serif text-xl font-medium text-espresso">From Bouncer to Tea Master</h3>
-            <p class="text-sm sm:text-[15px] leading-[1.8] text-taupe">
-              Before starting his kiosk in 2002, AJ worked as a bouncer. Through dedication and daily practice behind the counter, he perfected the rhythm and aroma of traditional pulled tea and South Indian coffee.
-            </p>
-          </article>
-
-          <article class="space-y-2.5 border-t border-borderWarm pt-6">
-            <h3 class="font-serif text-xl font-medium text-espresso">The On-Screen Villain</h3>
-            <p class="text-sm sm:text-[15px] leading-[1.8] text-taupe">
-              Outside the stall, AJ is a part-time Singaporean TV actor who has appeared in Mediacorp and Vasantham dramas such as <em>True Files</em>, <em>Heartlanders</em>, and <em>Vilangu</em>—often cast as the villain, though regulars know him as a warm, welcoming host.
-            </p>
-          </article>
-
-          <article class="space-y-2.5 border-t border-borderWarm pt-6">
-            <h3 class="font-serif text-xl font-medium text-espresso">Giving Back to Batam</h3>
-            <p class="text-sm sm:text-[15px] leading-[1.8] text-taupe">
-              AJ and his wife Habibah keep a donation box right at the counter to support an orphanage in Batam, turning everyday cups of tea into quiet kindness for the community.
-            </p>
-          </article>
-
-          <article class="space-y-2.5 border-t border-borderWarm pt-6">
-            <h3 class="font-serif text-xl font-medium text-espresso">Built on Family</h3>
-            <p class="text-sm sm:text-[15px] leading-[1.8] text-taupe">
-              Focusing on a single basement stall means every cup of teh tarik, halia, and filter coffee gets personal attention—served with the same familiarity regulars have loved for over two decades.
-            </p>
-          </article>
+  <!-- 3. OUR STORY & GIVING BACK TO SOCIETY -->
+  <section id="story" class="py-20 sm:py-28 bg-parchment/55 border-y border-borderWarm">
+    <div class="max-w-6xl mx-auto px-6 grid md:grid-cols-2 gap-12 items-center">
+      <div class="space-y-5">
+        <p class="font-sketch text-2xl text-caramel">Our Story</p>
+        <h2 class="font-serif text-4xl sm:text-5xl font-bold text-espresso leading-tight">
+          More Than Just a Cup of Tea
+        </h2>
+        <p class="text-espresso/85 leading-relaxed">
+          What started as a humble takeaway counter back in 2002 has grown into a comforting corner of Suntec City where everyone knows your usual order. No artificial colouring, no shortcuts — just strong brewed tea, fresh milk, and the rhythm of pulling it until the foam sits just right.
+        </p>
+        <p class="text-espresso/85 leading-relaxed">
+          For AJ and Habibah, running a stall has always been about more than making drinks. It’s about warm conversations, welcoming familiar faces every morning, and quietly <strong>giving back to society</strong> whenever we can — passing forward the kindness this community has shown us for over twenty years.
+        </p>
+        <div class="pt-2 flex flex-wrap gap-3">
+          <span class="px-4 py-1.5 rounded-full bg-cream border border-borderWarm text-xs font-medium text-espresso">100% Traditional Pull</span>
+          <span class="px-4 py-1.5 rounded-full bg-cream border border-borderWarm text-xs font-medium text-espresso">Family Run Since 2002</span>
+          <span class="px-4 py-1.5 rounded-full bg-cream border border-borderWarm text-xs font-medium text-espresso">Giving Back to Society</span>
         </div>
       </div>
-    </section>
 
-    <!-- 5. ACTUAL FRAMED PRINT MENU BOARD (ALL PRICES IN SGD) -->
-    <section id="menu" class="py-20 sm:py-28 bg-cream border-b border-borderWarm/80">
-      <div class="max-w-6xl mx-auto px-6 sm:px-8">
-        <div class="text-center max-w-xl mx-auto mb-12 reveal">
-          <span class="text-xs uppercase tracking-[0.22em] text-caramel font-semibold block mb-3">Our Menu</span>
-          <h2 class="font-display text-3xl sm:text-4xl font-semibold text-espresso">
-            Suntec City Drink Board
+      <div class="relative">
+        <div class="absolute -inset-3 bg-gold/10 rounded-3xl -rotate-2"></div>
+        <img
+          src="ajs-teh-tarik-858d9ddc.webp"
+          alt="AJ's Teh Tarik storefront at Suntec City"
+          onerror="this.src='https://placehold.co/800x600/F3E9D7/3B2418?text=AJ%27s+Storefront'"
+          class="relative w-full h-auto rounded-2xl shadow-xl border border-borderWarm object-cover"
+        />
+        <p class="text-xs text-espresso/60 mt-3 text-center font-medium">Find us at Suntec City Mall, #B1-141, 3 Temasek Blvd</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. MEET THE OWNER -->
+  <section id="owner" class="py-20 sm:py-28 bg-cream">
+    <div class="max-w-6xl mx-auto px-6">
+      <div class="grid md:grid-cols-2 gap-12 items-center">
+        <div class="order-2 md:order-1 relative">
+          <div class="absolute -inset-3 bg-espresso/5 rounded-3xl rotate-1"></div>
+          <img
+            src="ajs-teh-tarik-triple-montage-2.avif"
+            alt="AJ holding a warm cup alongside pulled tea and a flaky curry puff"
+            onerror="this.src='https://placehold.co/800x450/F3E9D7/3B2418?text=Meet+AJ'"
+            class="relative w-full h-auto rounded-2xl shadow-xl border border-borderWarm object-cover"
+          />
+        </div>
+        <div class="order-1 md:order-2 space-y-5">
+          <p class="font-sketch text-2xl text-caramel">Meet the Owner</p>
+          <h2 class="font-serif text-4xl sm:text-5xl font-bold text-espresso leading-tight">
+            The Friendly Face Behind the Counter
           </h2>
-          <p class="mt-3 text-sm sm:text-base text-taupe">
-            Walk-in takeaway at the counter. All drinks prepared fresh to order.
+          <p class="text-espresso/85 leading-relaxed">
+            Before he was known across Suntec for pulling silky teh tarik, AJ worked as a bouncer and appeared in local Singaporean TV dramas like <em>True Files</em>, <em>Heartlanders</em>, and <em>Vilangu</em> — often cast as the tough guy!
+          </p>
+          <p class="text-espresso/85 leading-relaxed">
+            Step up to the counter today, though, and you’ll meet the warmest host in the basement. Alongside his wife Habibah, he makes sure every cup tastes like home — strong, balanced, and poured with genuine care.
           </p>
         </div>
+      </div>
 
-        <!-- Authentic Framed Kopitiam / Cafe Print Menu Board -->
-        <div class="relative bg-cream border-2 border-espresso rounded-xl p-6 sm:p-10 lg:p-12 shadow-[0_12px_40px_-15px_rgba(59,35,20,0.16)] reveal">
-          <!-- Inner Gold Hairline Frame -->
-          <div class="relative border border-gold/70 rounded-lg px-5 py-8 sm:px-10 sm:py-12">
-            <!-- Corner Ornaments -->
-            <svg class="menu-corner top-2 left-2" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4">
-              <path d="M2 22V6a4 4 0 0 1 4-4h16M6 26V8a2 2 0 0 1 2-2h18" />
-            </svg>
-            <svg class="menu-corner top-2 right-2 rotate-90" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4">
-              <path d="M2 22V6a4 4 0 0 1 4-4h16M6 26V8a2 2 0 0 1 2-2h18" />
-            </svg>
-            <svg class="menu-corner bottom-2 right-2 rotate-180" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4">
-              <path d="M2 22V6a4 4 0 0 1 4-4h16M6 26V8a2 2 0 0 1 2-2h18" />
-            </svg>
-            <svg class="menu-corner bottom-2 left-2 -rotate-90" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4">
-              <path d="M2 22V6a4 4 0 0 1 4-4h16M6 26V8a2 2 0 0 1 2-2h18" />
-            </svg>
+      <!-- Two-Photo Showcase Strip -->
+      <div class="mt-16 grid sm:grid-cols-2 gap-8">
+        <figure class="bg-parchment/60 p-3 rounded-2xl border border-borderWarm shadow-sm">
+          <img
+            src="images (1).jpg"
+            alt="Hot and iced pulled teas alongside curry puffs and samosas"
+            onerror="this.src='https://placehold.co/600x450/F3E9D7/3B2418?text=Drinks+%26+Snacks'"
+            class="w-full h-72 object-cover rounded-xl"
+          />
+          <figcaption class="text-xs sm:text-sm text-espresso/75 mt-3 px-1">Hot &amp; iced pulled teas alongside curry puffs and samosas.</figcaption>
+        </figure>
+        <figure class="bg-parchment/60 p-3 rounded-2xl border border-borderWarm shadow-sm">
+          <img
+            src="ajs-teh-tarik_kel_2122.jpg"
+            alt="Golden flaky spiral potato curry puffs on a plate"
+            onerror="this.src='https://placehold.co/600x450/F3E9D7/3B2418?text=Curry+Puffs'"
+            class="w-full h-72 object-cover rounded-xl"
+          />
+          <figcaption class="text-xs sm:text-sm text-espresso/75 mt-3 px-1">Flaky crust stuffed with fragrant spiced potato curry.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
 
-            <!-- Menu Title Plaque -->
-            <div class="text-center mb-10 sm:mb-12">
-              <div class="inline-block border-y border-gold px-8 py-2.5">
-                <h3 class="font-display text-2xl sm:text-3xl font-semibold tracking-wider uppercase text-espresso">
-                  AJ’s Teh Tarik
-                </h3>
-              </div>
-              <p class="mt-3 text-xs uppercase tracking-[0.2em] text-caramel font-medium">
-                Hot &amp; Cold &bull; All Prices in SGD
-              </p>
+  <!-- 5. UNFURLING PARCHMENT MENU SCROLL (All Prices in SGD) -->
+  <section id="menu" class="py-20 sm:py-28 bg-parchment/70 border-y border-borderWarm">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6">
+      <div class="text-center mb-10">
+        <p class="font-sketch text-2xl text-caramel">Unfurls as you scroll</p>
+        <h2 class="font-serif text-4xl sm:text-5xl font-bold text-espresso">Our Full Menu Board</h2>
+        <p class="text-sm text-espresso/70 mt-2">All prices in Singapore Dollars (SGD) · <span class="text-gold font-semibold">👑</span> Signature house favourites</p>
+      </div>
+
+      <!-- Top Wooden Roller -->
+      <div class="relative z-10 h-7 rounded-full bg-gradient-to-b from-[#5A3925] via-[#3B2418] to-[#23130B] shadow-lg flex items-center justify-between px-2 border border-gold/40">
+        <span class="w-4 h-4 rounded-full bg-gold shadow-inner"></span>
+        <span class="font-sketch text-cream/85 text-sm tracking-widest">AJ'S TEH TARIK · MENU</span>
+        <span class="w-4 h-4 rounded-full bg-gold shadow-inner"></span>
+      </div>
+
+      <!-- Unfurling Scroll Body -->
+      <div id="menu-scroll-body" class="mx-2 sm:mx-5 bg-cream border-x-2 border-espresso/20 shadow-xl">
+        <div class="px-5 py-8 sm:px-10 sm:py-12">
+          <div class="grid md:grid-cols-3 gap-10">
+            <!-- TEA Column -->
+            <div>
+              <h3 class="font-serif text-2xl font-bold text-espresso border-b-2 border-gold pb-2 mb-4 flex items-center justify-between">
+                <span>TEA</span>
+                <span class="font-sans text-[11px] font-semibold tracking-wider text-espresso/60">HOT / COLD</span>
+              </h3>
+              <ul class="space-y-3 text-sm" id="menu-tea"></ul>
             </div>
 
-            <!-- 3-Column Real Menu Grid (Populated via JS for crisp alignment) -->
-            <div id="menu-columns" class="grid md:grid-cols-3 gap-10 lg:gap-12"></div>
+            <!-- COFFEE Column -->
+            <div>
+              <h3 class="font-serif text-2xl font-bold text-espresso border-b-2 border-gold pb-2 mb-4 flex items-center justify-between">
+                <span>COFFEE</span>
+                <span class="font-sans text-[11px] font-semibold tracking-wider text-espresso/60">HOT / COLD</span>
+              </h3>
+              <ul class="space-y-3 text-sm" id="menu-coffee"></ul>
+            </div>
 
-            <!-- Menu Legend -->
-            <div class="mt-10 pt-6 border-t border-gold/40 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-taupe">
-              <span class="inline-flex items-center gap-1.5 font-medium text-roast">
-                <svg class="w-4 h-4 text-gold fill-gold" viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M2.5 18.5L4 7.5l5 4.5 3-6.5 3 6.5 5-4.5 1.5 11h-19z"/>
-                </svg>
-                Signature Favourite &bull; All prices in SGD
-              </span>
-              <span class="font-serif italic">Also at the counter: Potato Curry Puffs &amp; Samosas</span>
+            <!-- OTHERS Column -->
+            <div>
+              <h3 class="font-serif text-2xl font-bold text-espresso border-b-2 border-gold pb-2 mb-4 flex items-center justify-between">
+                <span>OTHERS</span>
+                <span class="font-sans text-[11px] font-semibold tracking-wider text-espresso/60">HOT / COLD</span>
+              </h3>
+              <ul class="space-y-3 text-sm" id="menu-others"></ul>
             </div>
           </div>
-        </div>
 
-        <!-- Seamlessly Framed Menu Photography Below the Board -->
-        <div class="grid sm:grid-cols-2 gap-6 sm:gap-8 mt-10 reveal">
-          <figure class="photo-frame rounded-2xl overflow-hidden bg-parchment/70 border border-borderWarm p-2.5 shadow-sm">
-            <div class="aspect-[4/3] w-full overflow-hidden rounded-xl">
-              <img
-                src="images (1).jpg"
-                alt="Hot and iced teh tarik served with crispy potato curry puffs and samosas"
-                class="w-full h-full object-cover object-center"
-              />
-            </div>
-            <figcaption class="px-1.5 pt-3 pb-1 text-xs text-taupe">
-              Hot &amp; iced pulled teas alongside curry puffs and samosas.
-            </figcaption>
-          </figure>
-
-          <figure class="photo-frame rounded-2xl overflow-hidden bg-parchment/70 border border-borderWarm p-2.5 shadow-sm">
-            <div class="aspect-[4/3] w-full overflow-hidden rounded-xl">
-              <img
-                src="ajs-teh-tarik_kel_2122.jpg"
-                alt="Golden flaky spiral potato curry puffs served on a white plate"
-                class="w-full h-full object-cover object-center"
-              />
-            </div>
-            <figcaption class="px-1.5 pt-3 pb-1 text-xs text-taupe">
-              Flaky crust stuffed with fragrant spiced potato curry.
-            </figcaption>
-          </figure>
-        </div>
-      </div>
-    </section>
-
-    <!-- 6. MAKE YOUR OWN COFFEE — INTERACTIVE RECIPE CARD BUILDER -->
-    <section id="builder" class="py-20 sm:py-28 bg-parchment/65">
-      <div class="max-w-6xl mx-auto px-6 sm:px-8">
-        <div class="max-w-2xl mb-12 reveal">
-          <span class="text-xs uppercase tracking-[0.22em] text-caramel font-semibold block mb-3">Custom Recipe Card</span>
-          <h2 class="font-display text-3xl sm:text-4xl font-semibold text-espresso leading-snug">
-            Make Your Own Coffee
-          </h2>
-          <p class="mt-3 text-sm sm:text-base text-taupe leading-relaxed">
-            Mix your dream cup using the same ingredients AJ keeps behind the counter. Name it, send it to the team, and inspire our next custom pull.
+          <p class="text-center text-xs text-espresso/60 mt-10 pt-5 border-t border-borderWarm">
+            Prices shown are in SGD (Hot / Cold). Visit us in person at Suntec City Mall #B1-141 — ask for <em>siu dai</em> (less sweet) or <em>kosong</em> (no sugar)!
           </p>
         </div>
-
-        <!-- Builder Card -->
-        <div class="bg-cream border border-borderWarm rounded-2xl p-6 sm:p-10 shadow-sm reveal">
-          <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-start">
-
-            <!-- Left Column: Live SVG Cup Preview -->
-            <div class="lg:col-span-5 lg:sticky lg:top-28 flex flex-col items-center bg-parchment/55 border border-borderWarm rounded-2xl p-6 sm:p-8 text-center">
-              <span class="text-[11px] uppercase tracking-[0.2em] text-caramel font-semibold mb-4">Live Cup Preview</span>
-
-              <div class="w-48 h-56 sm:w-56 sm:h-64 flex items-center justify-center">
-                <svg id="cup-svg" viewBox="0 0 220 260" class="w-full h-full drop-shadow-sm" aria-label="Dynamic preview of your custom coffee cup">
-                  <defs>
-                    <clipPath id="cup-clip">
-                      <path d="M52 74 L168 74 L152 222 Q150 232 140 232 L80 232 Q70 232 68 222 Z" />
-                    </clipPath>
-                    <linearGradient id="cup-shine" x1="0" y1="0" x2="1" y2="0">
-                      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.22" />
-                      <stop offset="30%" stop-color="#ffffff" stop-opacity="0.02" />
-                      <stop offset="100%" stop-color="#3B2314" stop-opacity="0.12" />
-                    </linearGradient>
-                  </defs>
-
-                  <!-- Steam lines (shown when Hot) -->
-                  <g id="svg-steam" stroke="#B5813E" stroke-width="2.5" stroke-linecap="round" fill="none" opacity="0.65">
-                    <path d="M86 58 Q80 42 88 28">
-                      <animate attributeName="opacity" values="0.25;0.75;0.25" dur="2.6s" repeatCount="indefinite" />
-                    </path>
-                    <path d="M110 54 Q116 36 108 20">
-                      <animate attributeName="opacity" values="0.65;0.2;0.65" dur="2.2s" repeatCount="indefinite" />
-                    </path>
-                    <path d="M134 58 Q128 42 136 28">
-                      <animate attributeName="opacity" values="0.3;0.8;0.3" dur="2.9s" repeatCount="indefinite" />
-                    </path>
-                  </g>
-
-                  <!-- Straw (shown when Iced) -->
-                  <g id="svg-straw" style="display: none;">
-                    <rect x="128" y="16" width="9" height="82" rx="4" fill="#B5813E" transform="rotate(14 132 56)" />
-                  </g>
-
-                  <!-- Outer Cup Silhouette -->
-                  <path d="M48 70 L172 70 L155 225 Q153 236 141 236 L79 236 Q67 236 65 225 Z" fill="#F2E8D8" stroke="#3B2314" stroke-width="2.5" />
-
-                  <!-- Liquid Inside Cup -->
-                  <g clip-path="url(#cup-clip)">
-                    <rect id="svg-liquid" x="45" y="92" width="130" height="145" fill="#6F4427" style="transition: fill 0.4s ease;" />
-
-                    <!-- Ice Cubes (shown when Iced) -->
-                    <g id="svg-ice" style="display: none;">
-                      <rect x="68" y="108" width="28" height="24" rx="5" fill="#FFFFFF" fill-opacity="0.6" transform="rotate(-12 82 120)" />
-                      <rect x="114" y="114" width="26" height="22" rx="5" fill="#FFFFFF" fill-opacity="0.55" transform="rotate(18 127 125)" />
-                      <rect x="90" y="140" width="24" height="22" rx="5" fill="#FFFFFF" fill-opacity="0.45" transform="rotate(8 102 151)" />
-                    </g>
-
-                    <!-- Frothy Foam Layer (height changes with Pull Strength) -->
-                    <rect id="svg-foam" x="45" y="74" width="130" height="22" fill="#EFE0C6" style="transition: height 0.35s ease, fill 0.35s ease;" />
-
-                    <!-- Foam Bubbles -->
-                    <g id="svg-bubbles" fill="#FFFFFF" fill-opacity="0.55">
-                      <circle cx="72" cy="84" r="3" />
-                      <circle cx="96" cy="81" r="4" />
-                      <circle cx="118" cy="86" r="2.5" />
-                      <circle cx="138" cy="82" r="3.5" />
-                      <circle cx="152" cy="87" r="2" />
-                    </g>
-
-                    <!-- Spice Flecks (shown when spices/add-ins selected) -->
-                    <g id="svg-spices" opacity="0" style="transition: opacity 0.3s ease;">
-                      <circle cx="78" cy="80" r="1.6" fill="#4A2E1B" />
-                      <circle cx="92" cy="86" r="1.2" fill="#7D4927" />
-                      <circle cx="106" cy="79" r="1.5" fill="#3B2314" />
-                      <circle cx="122" cy="83" r="1.3" fill="#B5813E" />
-                      <circle cx="134" cy="78" r="1.6" fill="#4A2E1B" />
-                      <circle cx="146" cy="85" r="1.2" fill="#7D4927" />
-                      <circle cx="84" cy="112" r="1.2" fill="#3B2314" fill-opacity="0.55" />
-                      <circle cx="128" cy="128" r="1.3" fill="#4A2E1B" fill-opacity="0.5" />
-                    </g>
-
-                    <!-- Soft Glass/Paper Shading -->
-                    <rect x="45" y="70" width="130" height="168" fill="url(#cup-shine)" />
-                  </g>
-
-                  <!-- Cup Rim -->
-                  <rect x="44" y="64" width="132" height="11" rx="5.5" fill="#FAF5EE" stroke="#3B2314" stroke-width="2.5" />
-
-                  <!-- Paper Sleeve Band -->
-                  <path d="M56 154 L164 154 L159 196 L61 196 Z" fill="#F9F4EC" stroke="#E0D1BC" stroke-width="1.5" opacity="0.92" />
-                  <text x="110" y="179" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-size="11" fill="#3B2314" font-weight="500">AJ's Custom</text>
-                </svg>
-              </div>
-
-              <!-- Dynamic Live Summary -->
-              <div class="w-full mt-4 pt-4 border-t border-borderWarm text-left space-y-1.5 text-xs sm:text-sm">
-                <p id="preview-title" class="font-serif text-lg font-medium text-espresso text-center mb-2">
-                  Your Custom Brew
-                </p>
-                <p class="text-taupe"><strong class="text-espresso font-medium">Style:</strong> <span id="sum-style">Hot</span> &bull; <span id="sum-strength">Double Frothy Pull</span></p>
-                <p class="text-taupe"><strong class="text-espresso font-medium">Base:</strong> <span id="sum-base">South Indian Filter Coffee</span></p>
-                <p class="text-taupe"><strong class="text-espresso font-medium">Milk:</strong> <span id="sum-milk">Condensed Milk (Sweet)</span></p>
-                <p class="text-taupe"><strong class="text-espresso font-medium">Sweetness:</strong> <span id="sum-sweet">Regular (100%)</span></p>
-                <p class="text-taupe"><strong class="text-espresso font-medium">Add-ins:</strong> <span id="sum-spices">None yet</span></p>
-              </div>
-            </div>
-
-            <!-- Right Column: Recipe Form Controls -->
-            <form id="recipe-form" class="lg:col-span-7 space-y-7">
-              <!-- Style -->
-              <div>
-                <label class="block text-xs uppercase tracking-[0.18em] text-caramel font-semibold mb-2.5">1. Style</label>
-                <div class="flex flex-wrap gap-2.5" data-group="style">
-                  <button type="button" class="choice-btn active px-4 py-2 rounded-full border border-borderWarm text-sm font-medium bg-cream text-espresso" data-value="Hot">Hot</button>
-                  <button type="button" class="choice-btn px-4 py-2 rounded-full border border-borderWarm text-sm font-medium bg-cream text-espresso" data-value="Iced">Iced</button>
-                </div>
-              </div>
-
-              <!-- Base -->
-              <div>
-                <label class="block text-xs uppercase tracking-[0.18em] text-caramel font-semibold mb-2.5">2. Base</label>
-                <div class="flex flex-wrap gap-2" data-group="base">
-                  <button type="button" class="choice-btn active px-3.5 py-2 rounded-full border border-borderWarm text-xs sm:text-sm font-medium bg-cream text-espresso" data-value="South Indian Filter Coffee">South Indian Filter Coffee</button>
-                  <button type="button" class="choice-btn px-3.5 py-2 rounded-full border border-borderWarm text-xs sm:text-sm font-medium bg-cream text-espresso" data-value="Bru Coffee">Bru Coffee</button>
-                  <button type="button" class="choice-btn px-3.5 py-2 rounded-full border border-borderWarm text-xs sm:text-sm font-medium bg-cream text-espresso" data-value="Kopi (Nanyang Roast)">Kopi (Nanyang Roast)</button>
-                  <button type="button" class="choice-btn px-3.5 py-2 rounded-full border border-borderWarm text-xs sm:text-sm font-medium bg-cream text-espresso" data-value="Nescafe">Nescafe</button>
-                  <button type="button" class="choice-btn px-3.5 py-2 rounded-full border border-borderWarm text-xs sm:text-sm font-medium bg-cream text-espresso" data-value="Half Tea / Half Coffee (Yuenyeung)">Half Tea / Half Coffee (Yuenyeung)</button>
-                </div>
-              </div>
-
-              <!-- Milk & Cream -->
-              <div>
-                <label class="block text-xs uppercase tracking-[0.18em] text-caramel font-semibold mb-2.5">3. Milk &amp; Cream</label>
-                <div class="flex flex-wrap gap-2" data-group="milk">
-                  <button type="button" class="choice-btn active px-3.5 py-2 rounded-full border border-borderWarm text-xs sm:text-sm font-medium bg-cream text-espresso" data-value="Condensed Milk (Sweet)">Condensed Milk (Sweet)</button>
-                  <button type="button" class="choice-btn px-3.5 py-2 rounded-full border border-borderWarm text-xs sm:text-sm font-medium bg-cream text-espresso" data-value="Evaporated Milk (C)">Evaporated Milk (C)</button>
-                  <button type="button" class="choice-btn px-3.5 py-2 rounded-full border border-borderWarm text-xs sm:text-sm font-medium bg-cream text-espresso" data-value="Fresh Milk">Fresh Milk</button>
-                  <button type="button" class="choice-btn px-3.5 py-2 rounded-full border border-borderWarm text-xs sm:text-sm font-medium bg-cream text-espresso" data-value="Badam Milk">Badam Milk</button>
-                  <button type="button" class="choice-btn px-3.5 py-2 rounded-full border border-borderWarm text-xs sm:text-sm font-medium bg-cream text-espresso" data-value="Kosong (No Milk)">Kosong (No Milk)</button>
-                </div>
-              </div>
-
-              <!-- Spices & Add-ins (Multi-Select) -->
-              <div>
-                <label class="block text-xs uppercase tracking-[0.18em] text-caramel font-semibold mb-2.5">4. Spices &amp; Add-ins <span class="text-taupe font-normal normal-case tracking-normal">(choose any)</span></label>
-                <div class="flex flex-wrap gap-2" id="spices-group">
-                  <button type="button" class="choice-btn px-3.5 py-2 rounded-full border border-borderWarm text-xs sm:text-sm font-medium bg-cream text-espresso" data-spice="Fresh Crushed Ginger (Halia)">Fresh Crushed Ginger (Halia)</button>
-                  <button type="button" class="choice-btn px-3.5 py-2 rounded-full border border-borderWarm text-xs sm:text-sm font-medium bg-cream text-espresso" data-spice="Cardamom &amp; Masala Spice">Cardamom &amp; Masala Spice</button>
-                  <button type="button" class="choice-btn px-3.5 py-2 rounded-full border border-borderWarm text-xs sm:text-sm font-medium bg-cream text-espresso" data-spice="Sukumalli Herbal Mix">Sukumalli Herbal Mix</button>
-                  <button type="button" class="choice-btn px-3.5 py-2 rounded-full border border-borderWarm text-xs sm:text-sm font-medium bg-cream text-espresso" data-spice="Milo Powder">Milo Powder</button>
-                  <button type="button" class="choice-btn px-3.5 py-2 rounded-full border border-borderWarm text-xs sm:text-sm font-medium bg-cream text-espresso" data-spice="Horlicks Malt">Horlicks Malt</button>
-                  <button type="button" class="choice-btn px-3.5 py-2 rounded-full border border-borderWarm text-xs sm:text-sm font-medium bg-cream text-espresso" data-spice="Honey">Honey</button>
-                  <button type="button" class="choice-btn px-3.5 py-2 rounded-full border border-borderWarm text-xs sm:text-sm font-medium bg-cream text-espresso" data-spice="Fresh Lime">Fresh Lime</button>
-                  <button type="button" class="choice-btn px-3.5 py-2 rounded-full border border-borderWarm text-xs sm:text-sm font-medium bg-cream text-espresso" data-spice="Pinch of Cinnamon">Pinch of Cinnamon</button>
-                </div>
-              </div>
-
-              <!-- Sweetness & Pull Strength -->
-              <div class="grid sm:grid-cols-2 gap-6">
-                <div>
-                  <label class="block text-xs uppercase tracking-[0.18em] text-caramel font-semibold mb-2.5">5. Sweetness</label>
-                  <div class="flex flex-wrap gap-2" data-group="sweetness">
-                    <button type="button" class="choice-btn px-3 py-1.5 rounded-full border border-borderWarm text-xs font-medium bg-cream text-espresso" data-value="Kosong (0%)">Kosong (0%)</button>
-                    <button type="button" class="choice-btn px-3 py-1.5 rounded-full border border-borderWarm text-xs font-medium bg-cream text-espresso" data-value="Siu Dai (50%)">Siu Dai (50%)</button>
-                    <button type="button" class="choice-btn active px-3 py-1.5 rounded-full border border-borderWarm text-xs font-medium bg-cream text-espresso" data-value="Regular (100%)">Regular (100%)</button>
-                    <button type="button" class="choice-btn px-3 py-1.5 rounded-full border border-borderWarm text-xs font-medium bg-cream text-espresso" data-value="Gah Dai (Extra Sweet)">Gah Dai (Extra)</button>
-                  </div>
-                </div>
-
-                <div>
-                  <label class="block text-xs uppercase tracking-[0.18em] text-caramel font-semibold mb-2.5">6. Pull Strength</label>
-                  <div class="flex flex-wrap gap-2" data-group="strength">
-                    <button type="button" class="choice-btn px-3 py-1.5 rounded-full border border-borderWarm text-xs font-medium bg-cream text-espresso" data-value="Single Pull">Single Pull</button>
-                    <button type="button" class="choice-btn active px-3 py-1.5 rounded-full border border-borderWarm text-xs font-medium bg-cream text-espresso" data-value="Double Frothy Pull">Double Frothy</button>
-                    <button type="button" class="choice-btn px-3 py-1.5 rounded-full border border-borderWarm text-xs font-medium bg-cream text-espresso" data-value="Extra Thick (Gao)">Extra Thick (Gao)</button>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Text Inputs -->
-              <div class="grid sm:grid-cols-2 gap-4 pt-2 border-t border-borderWarm">
-                <div>
-                  <label for="drink-name" class="block text-xs font-medium text-roast mb-1.5">Name Your Drink *</label>
-                  <input
-                    id="drink-name"
-                    type="text"
-                    required
-                    maxlength="42"
-                    placeholder="e.g. Suntec Sunset Halia"
-                    class="w-full px-3.5 py-2.5 rounded-xl bg-parchment/50 border border-borderWarm text-sm text-espresso placeholder:text-taupe/60 focus:outline-none focus:border-caramel"
-                  />
-                </div>
-                <div>
-                  <label for="creator-name" class="block text-xs font-medium text-roast mb-1.5">Your Name *</label>
-                  <input
-                    id="creator-name"
-                    type="text"
-                    required
-                    maxlength="32"
-                    placeholder="e.g. Farhan"
-                    class="w-full px-3.5 py-2.5 rounded-xl bg-parchment/50 border border-borderWarm text-sm text-espresso placeholder:text-taupe/60 focus:outline-none focus:border-caramel"
-                  />
-                </div>
-              </div>
-
-              <div>
-                <label for="special-note" class="block text-xs font-medium text-roast mb-1.5">Special Note for AJ’s Team <span class="text-taupe font-normal">(optional)</span></label>
-                <textarea
-                  id="special-note"
-                  rows="2"
-                  maxlength="140"
-                  placeholder="Extra hot, extra foam, or a shoutout to the stall..."
-                  class="w-full px-3.5 py-2.5 rounded-xl bg-parchment/50 border border-borderWarm text-sm text-espresso placeholder:text-taupe/60 focus:outline-none focus:border-caramel resize-none"
-                ></textarea>
-              </div>
-
-              <!-- Submit Button -->
-              <div class="pt-1">
-                <button
-                  type="submit"
-                  class="w-full sm:w-auto px-7 py-3.5 rounded-full bg-espresso text-cream font-medium text-sm tracking-wide hover:bg-roast transition-colors shadow-sm"
-                >
-                  Send Recipe to AJ’s Team
-                </button>
-              </div>
-            </form>
-          </div>
-
-          <!-- Confirmation Ticket (Shown After Submit) -->
-          <div id="confirmation-ticket" class="hidden mt-8 p-6 rounded-xl bg-parchment border border-gold/70">
-            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 pb-3 border-b border-borderWarm">
-              <div>
-                <span class="text-[11px] uppercase tracking-[0.2em] text-caramel font-semibold">Recipe Ticket Sent</span>
-                <h4 id="ticket-title" class="font-serif text-xl font-medium text-espresso"></h4>
-              </div>
-              <span id="ticket-by" class="text-xs text-taupe font-medium"></span>
-            </div>
-            <p id="ticket-details" class="mt-3 text-sm text-roast leading-relaxed"></p>
-            <p id="ticket-note" class="mt-2 text-xs italic text-taupe"></p>
-          </div>
-        </div>
-
-        <!-- Recent Community Creations Board -->
-        <div class="mt-14 reveal">
-          <div class="flex items-baseline justify-between mb-6 border-b border-borderWarm pb-3">
-            <h3 class="font-serif text-2xl font-medium text-espresso">Recent Community Creations</h3>
-            <span class="text-xs text-taupe">Saved in this browser</span>
-          </div>
-          <div id="community-board" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
-        </div>
       </div>
-    </section>
 
-    <!-- 7. DEEP WARM BROWN FOOTER -->
-    <footer id="visit" class="bg-espresso text-cream py-16 sm:py-20">
-      <div class="max-w-5xl mx-auto px-6 sm:px-8">
-        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-10 pb-12 border-b border-cream/15 reveal">
-          <div class="space-y-3">
-            <h2 class="font-display text-2xl font-semibold text-cream">AJ’s Teh Tarik</h2>
-            <p class="text-sm text-cream/75 leading-relaxed max-w-xs">
-              Serving traditional hand-pulled tea, South Indian filter coffee, and flaky curry puffs in Suntec City since 2002.
-            </p>
-          </div>
-
-          <div class="space-y-2">
-            <span class="text-xs uppercase tracking-[0.2em] text-gold font-semibold block mb-3">Visit Us</span>
-            <p class="text-sm sm:text-base text-cream font-medium">Suntec City Mall</p>
-            <p class="text-sm text-cream/80 leading-relaxed">
-              #B1-141, 3 Temasek Blvd<br />
-              Singapore 038983
-            </p>
-          </div>
-
-          <div class="space-y-2">
-            <span class="text-xs uppercase tracking-[0.2em] text-gold font-semibold block mb-3">Opening Hours</span>
-            <p class="text-sm text-cream/85 leading-relaxed">
-              <strong class="font-medium text-cream">Weekdays:</strong> Daily lunch &amp; afternoon crowd (closed on weekends).
-            </p>
-            <p class="text-xs text-cream/65 pt-1">
-              Walk-in takeaway only &bull; All prices in SGD
-            </p>
-          </div>
-        </div>
-
-        <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-cream/60">
-          <span>&copy; <span id="year"></span> AJ’s Teh Tarik. All rights reserved.</span>
-          <span class="font-serif italic text-cream/75">Pulled fresh, served with warmth.</span>
-        </div>
+      <!-- Bottom Wooden Roller -->
+      <div class="relative z-10 h-7 rounded-full bg-gradient-to-b from-[#5A3925] via-[#3B2418] to-[#23130B] shadow-lg flex items-center justify-between px-2 border border-gold/40">
+        <span class="w-4 h-4 rounded-full bg-gold shadow-inner"></span>
+        <span class="font-sketch text-cream/85 text-sm tracking-widest">SINCE 2002</span>
+        <span class="w-4 h-4 rounded-full bg-gold shadow-inner"></span>
       </div>
-    </footer>
-  </main>
+    </div>
+  </section>
+
+  <!-- 6. MAKE YOUR OWN COFFEE BUILDER -->
+  <section id="builder" class="py-20 sm:py-28 bg-cream">
+    <div class="max-w-6xl mx-auto px-6">
+      <div class="text-center mb-12">
+        <p class="font-sketch text-2xl text-caramel">Be the barista</p>
+        <h2 class="font-serif text-4xl sm:text-5xl font-bold text-espresso">Make Your Own Coffee</h2>
+        <p class="text-sm sm:text-base text-espresso/75 mt-2 max-w-xl mx-auto">
+          Pick your base, milk, sweetness, spices, and ice — give it a fun name and send it to AJ’s team so we can see it and maybe pull one for you!
+        </p>
+      </div>
+
+      <div class="max-w-3xl mx-auto flex flex-col gap-8 items-stretch">
+        <!-- Live SVG Cup Preview (On Top) -->
+        <div class="w-full bg-cream border-2 border-dashed border-borderWarm rounded-3xl p-6 sm:p-8 flex flex-col items-center text-center shadow-sm">
+          <p class="font-sketch text-2xl text-caramel mb-1">Live Cup Preview</p>
+          <h3 id="preview-drink-name" class="font-serif text-2xl font-bold text-espresso mb-4">Your Custom Creation</h3>
+
+          <svg viewBox="0 0 220 240" class="w-48 h-52 mb-4 drop-shadow-md">
+            <!-- Steam (hidden when iced) -->
+            <g id="preview-steam">
+              <path d="M88 46 Q80 28 92 14" fill="none" stroke="#A66B38" stroke-width="3" stroke-linecap="round" class="steam-line" />
+              <path d="M112 42 Q120 24 108 10" fill="none" stroke="#A66B38" stroke-width="3" stroke-linecap="round" class="steam-line" style="animation-delay: 0.7s;" />
+              <path d="M134 46 Q128 30 138 16" fill="none" stroke="#A66B38" stroke-width="3" stroke-linecap="round" class="steam-line" style="animation-delay: 1.4s;" />
+            </g>
+
+            <!-- Cup Body -->
+            <path d="M58 68 L162 68 L146 210 Q110 220 74 210 Z" fill="#FAF5EC" stroke="#3B2418" stroke-width="3.5" stroke-linejoin="round" />
+            <!-- Liquid Layer -->
+            <path id="preview-liquid" d="M63 88 L157 88 L143 206 Q110 214 77 206 Z" fill="#4B2C1B" />
+            <!-- Foam Top -->
+            <ellipse id="preview-foam" cx="110" cy="88" rx="47" ry="12" fill="#F3E9D7" stroke="#3B2418" stroke-width="2" />
+            <!-- Ice Cubes (shown when iced) -->
+            <g id="preview-ice" opacity="0">
+              <rect x="82" y="96" width="18" height="18" rx="3" fill="#FFFFFF" fill-opacity="0.55" stroke="#3B2418" stroke-width="1.2" transform="rotate(-12 91 105)" />
+              <rect x="118" y="102" width="18" height="18" rx="3" fill="#FFFFFF" fill-opacity="0.55" stroke="#3B2418" stroke-width="1.2" transform="rotate(15 127 111)" />
+            </g>
+            <!-- Sleeve -->
+            <path d="M66 136 L154 136 L150 176 L70 176 Z" fill="#E3D3B8" stroke="#3B2418" stroke-width="2" />
+            <text x="110" y="160" text-anchor="middle" font-family="Caveat, cursive" font-size="16" fill="#3B2418" font-weight="700">AJ's</text>
+          </svg>
+
+          <p id="preview-summary" class="text-xs sm:text-sm text-espresso/80 leading-relaxed max-w-md"></p>
+        </div>
+
+        <!-- Builder Controls (Below Preview) -->
+        <form id="coffee-builder-form" class="w-full bg-parchment/60 border border-borderWarm rounded-3xl p-6 sm:p-8 shadow-sm space-y-6">
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div>
+              <label for="drink-name" class="block text-xs font-semibold uppercase tracking-wider text-espresso/70 mb-1.5">Name Your Drink</label>
+              <input id="drink-name" type="text" required placeholder="e.g. Suntec Sunset Bru" class="w-full px-4 py-2.5 rounded-xl bg-cream border border-borderWarm text-sm text-espresso focus:outline-none focus:ring-2 focus:ring-gold" />
+            </div>
+            <div>
+              <label for="creator-name" class="block text-xs font-semibold uppercase tracking-wider text-espresso/70 mb-1.5">Your Name</label>
+              <input id="creator-name" type="text" placeholder="e.g. Aisyah" class="w-full px-4 py-2.5 rounded-xl bg-cream border border-borderWarm text-sm text-espresso focus:outline-none focus:ring-2 focus:ring-gold" />
+            </div>
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div>
+              <label for="base-select" class="block text-xs font-semibold uppercase tracking-wider text-espresso/70 mb-1.5">Base Brew</label>
+              <select id="base-select" class="w-full px-4 py-2.5 rounded-xl bg-cream border border-borderWarm text-sm text-espresso focus:outline-none focus:ring-2 focus:ring-gold">
+                <option value="Kopi (Traditional Coffee)" data-color="#4B2C1B">Kopi (Traditional Coffee)</option>
+                <option value="South Indian Filter Coffee" data-color="#3E2212">South Indian Filter Coffee</option>
+                <option value="Bru Coffee" data-color="#5C3620">Bru Coffee</option>
+                <option value="Teh Tarik (5-Blend Tea)" data-color="#A66B38">Teh Tarik (5-Blend Tea)</option>
+                <option value="Masala Chai" data-color="#8C4F28">Masala Chai</option>
+                <option value="Yuenyeung (Coffee + Tea)" data-color="#704022">Yuenyeung (Coffee + Tea)</option>
+              </select>
+            </div>
+            <div>
+              <label for="milk-select" class="block text-xs font-semibold uppercase tracking-wider text-espresso/70 mb-1.5">Milk Style</label>
+              <select id="milk-select" class="w-full px-4 py-2.5 rounded-xl bg-cream border border-borderWarm text-sm text-espresso focus:outline-none focus:ring-2 focus:ring-gold">
+                <option value="Condensed Milk (Classic)">Condensed Milk (Classic)</option>
+                <option value="Evaporated Milk (C)">Evaporated Milk (C)</option>
+                <option value="No Milk (O)">No Milk (O)</option>
+                <option value="Double Creamy">Double Creamy</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div>
+              <label for="sweetness-select" class="block text-xs font-semibold uppercase tracking-wider text-espresso/70 mb-1.5">Sweetness</label>
+              <select id="sweetness-select" class="w-full px-4 py-2.5 rounded-xl bg-cream border border-borderWarm text-sm text-espresso focus:outline-none focus:ring-2 focus:ring-gold">
+                <option value="Regular">Regular</option>
+                <option value="Siu Dai (Less Sweet)">Siu Dai (Less Sweet)</option>
+                <option value="Kosong (No Sugar)">Kosong (No Sugar)</option>
+                <option value="Gah Dai (Extra Sweet)">Gah Dai (Extra Sweet)</option>
+              </select>
+            </div>
+            <div>
+              <label for="temp-select" class="block text-xs font-semibold uppercase tracking-wider text-espresso/70 mb-1.5">Served</label>
+              <select id="temp-select" class="w-full px-4 py-2.5 rounded-xl bg-cream border border-borderWarm text-sm text-espresso focus:outline-none focus:ring-2 focus:ring-gold">
+                <option value="Hot & Pulled High">Hot &amp; Pulled High</option>
+                <option value="Iced (Peng)">Iced (Peng)</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <span class="block text-xs font-semibold uppercase tracking-wider text-espresso/70 mb-2">Spices &amp; Extras</span>
+            <div class="flex flex-wrap gap-2">
+              <label class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-cream border border-borderWarm text-xs cursor-pointer hover:border-gold">
+                <input type="checkbox" value="Fresh Ginger (Halia)" class="accent-caramel" /> Fresh Ginger
+              </label>
+              <label class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-cream border border-borderWarm text-xs cursor-pointer hover:border-gold">
+                <input type="checkbox" value="Cardamom" class="accent-caramel" /> Cardamom
+              </label>
+              <label class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-cream border border-borderWarm text-xs cursor-pointer hover:border-gold">
+                <input type="checkbox" value="Cinnamon" class="accent-caramel" /> Cinnamon
+              </label>
+              <label class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-cream border border-borderWarm text-xs cursor-pointer hover:border-gold">
+                <input type="checkbox" value="Badam (Almond)" class="accent-caramel" /> Badam (Almond)
+              </label>
+              <label class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-cream border border-borderWarm text-xs cursor-pointer hover:border-gold">
+                <input type="checkbox" value="Milo Dust" class="accent-caramel" /> Milo Dust
+              </label>
+              <label class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-cream border border-borderWarm text-xs cursor-pointer hover:border-gold">
+                <input type="checkbox" value="Honey" class="accent-caramel" /> Honey
+              </label>
+            </div>
+          </div>
+
+          <button type="submit" class="w-full py-3 rounded-xl bg-espresso text-cream font-medium text-sm hover:bg-espressoDeep transition-colors shadow-md">
+            Send My Recipe to AJ’s Team
+          </button>
+        </form>
+      </div>
+
+      <!-- Recent Community Creations -->
+      <div class="mt-14">
+        <h3 class="font-serif text-2xl sm:text-3xl font-bold text-espresso text-center mb-6">Recent Community Creations</h3>
+        <div id="creations-list" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="bg-espressoDeep text-cream/90 py-14">
+    <div class="max-w-5xl mx-auto px-6 text-center space-y-4">
+      <h2 class="font-serif text-3xl font-bold text-cream">AJ’s Teh Tarik</h2>
+      <p class="text-sm text-cream/75">Suntec City Mall · #B1-141 · 3 Temasek Blvd, Singapore 038983</p>
+      <p class="text-xs text-cream/55">Serving Suntec since 2002 · Giving back to society, one pulled cup at a time.</p>
+      <div class="pt-6 border-t border-cream/15 mt-6">
+        <p class="font-sans text-[11px] font-normal tracking-wide text-cream/60">
+          &copy; 2026 ajtehtarik. All rights reserved. Designed and developed by Meigan.
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Friendly Toast Notification (no alert) -->
+  <div id="toast-box" class="fixed bottom-6 left-1/2 -translate-x-1/2 translate-y-24 opacity-0 z-50 pointer-events-none">
+    <div class="bg-espressoDeep text-cream border border-gold/55 px-6 py-3 rounded-full shadow-2xl text-sm font-medium flex items-center gap-2.5">
+      <span class="text-gold font-bold">✓</span>
+      <span id="toast-msg">Recipe sent to AJ’s team!</span>
+    </div>
+  </div>
+
+  <!-- CUTE HAND-DRAWN ANIMATED CHARACTERS: AJ (Left) & Habibah (Right) -->
+  <div id="mascot-container" class="pointer-events-none fixed inset-x-0 bottom-0 z-40 transition-opacity duration-300">
+    <!-- AJ Character (Bottom-Left) -->
+    <div class="fixed bottom-2 left-2 sm:bottom-4 sm:left-5 flex flex-col items-start pointer-events-auto group">
+      <!-- Speech Bubble -->
+      <div id="aj-bubble" class="relative mb-1.5 max-w-[190px] sm:max-w-[230px] bg-cream border-2 border-espresso rounded-2xl rounded-bl-sm px-3.5 py-2 shadow-lg text-[11px] sm:text-xs font-medium text-espresso leading-snug opacity-0 translate-y-2 transition-all duration-300">
+        <span id="aj-text">Welcome to Suntec’s favourite pull!</span>
+        <span class="absolute -bottom-2 left-4 w-3 h-3 bg-cream border-r-2 border-b-2 border-espresso rotate-45"></span>
+      </div>
+
+      <!-- AJ Animated SVG -->
+      <button id="aj-btn" type="button" aria-label="Click AJ for a quote" class="w-24 sm:w-28 lg:w-32 h-auto focus:outline-none hover:scale-105 transition-transform duration-300 cursor-pointer" style="animation: gentleBob 3.6s ease-in-out infinite;">
+        <svg viewBox="0 0 150 215" class="w-full h-full drop-shadow-md">
+          <!-- Ground Shadow -->
+          <ellipse cx="75" cy="206" rx="38" ry="6" fill="#3B2418" opacity="0.16" />
+
+          <!-- Black Shoes -->
+          <ellipse cx="58" cy="198" rx="13" ry="6.5" fill="#1F1A17" stroke="#110E0C" stroke-width="1.5" />
+          <ellipse cx="92" cy="198" rx="13" ry="6.5" fill="#1F1A17" stroke="#110E0C" stroke-width="1.5" />
+
+          <!-- White Cargo Pants -->
+          <path d="M49 138 L101 138 L105 196 L83 196 L75 162 L67 196 L45 196 Z" fill="#FAF8F5" stroke="#3B2418" stroke-width="2" stroke-linejoin="round" />
+          <!-- Cargo Pockets -->
+          <rect x="44" y="156" width="9" height="15" rx="2" fill="#F0ECE4" stroke="#3B2418" stroke-width="1.4" />
+          <rect x="97" y="156" width="9" height="15" rx="2" fill="#F0ECE4" stroke="#3B2418" stroke-width="1.4" />
+          <!-- Waistband -->
+          <path d="M49 138 Q75 144 101 138" fill="none" stroke="#3B2418" stroke-width="2" />
+
+          <!-- Left Arm & Beaded Bracelet -->
+          <path d="M44 96 L28 128 L42 135 L52 108" fill="#B57B52" stroke="#3B2418" stroke-width="1.8" stroke-linejoin="round" />
+          <g fill="#5C3A21" stroke="#2A1810" stroke-width="0.6">
+            <circle cx="31" cy="127" r="2.2" /><circle cx="34.5" cy="129.2" r="2.2" /><circle cx="38" cy="131" r="2.2" />
+          </g>
+
+          <!-- Short-Sleeved Black Patterned Shirt -->
+          <path d="M40 88 Q75 80 110 88 L118 112 L103 118 L102 141 Q75 146 48 141 L47 118 L32 112 Z" fill="#23201E" stroke="#110E0C" stroke-width="2" stroke-linejoin="round" />
+          <!-- Graphic Pattern Accents -->
+          <path d="M52 112 Q64 104 72 118 T92 124" fill="none" stroke="#FAF5EC" stroke-width="2.2" opacity="0.7" />
+          <path d="M58 128 Q72 120 84 134 T100 128" fill="none" stroke="#D9D2C5" stroke-width="1.8" opacity="0.6" />
+          <circle cx="62" cy="108" r="2" fill="#FAF5EC" opacity="0.55" />
+          <circle cx="88" cy="116" r="2.5" fill="#FAF5EC" opacity="0.5" />
+          <!-- Open Collar & Tucked Sunglasses -->
+          <path d="M64 84 L75 102 L86 84" fill="#B57B52" stroke="#3B2418" stroke-width="1.4" />
+          <g transform="translate(70, 96) rotate(8)">
+            <rect x="-6" y="-2" width="12" height="7" rx="3" fill="#1F1A17" stroke="#FAF5EC" stroke-width="0.9" />
+            <line x1="0" y1="0" x2="0" y2="-10" stroke="#1F1A17" stroke-width="1.4" />
+          </g>
+
+          <!-- Right Arm Holding Steaming Teh Tarik Cup -->
+          <path d="M106 96 L124 120 L118 128 L99 108" fill="#B57B52" stroke="#3B2418" stroke-width="1.8" stroke-linejoin="round" />
+          <!-- Steaming Takeaway Cup -->
+          <g transform="translate(112, 92)">
+            <path d="M6 12 L24 12 L21 36 L9 36 Z" fill="#FAF5EC" stroke="#3B2418" stroke-width="1.6" />
+            <rect x="4" y="9" width="22" height="4" rx="2" fill="#E8D8BF" stroke="#3B2418" stroke-width="1.3" />
+            <path d="M8 22 L22 22 L21 29 L9 29 Z" fill="#C6923A" opacity="0.65" />
+            <!-- Animated Steam Wisps -->
+            <path d="M11 6 Q8 0 12 -6" fill="none" stroke="#A66B38" stroke-width="1.5" stroke-linecap="round">
+              <animate attributeName="opacity" values="0.2;0.85;0.2" dur="2.1s" repeatCount="indefinite" />
+            </path>
+            <path d="M18 5 Q21 -1 17 -7" fill="none" stroke="#A66B38" stroke-width="1.5" stroke-linecap="round">
+              <animate attributeName="opacity" values="0.8;0.2;0.8" dur="2.4s" repeatCount="indefinite" />
+            </path>
+          </g>
+
+          <!-- Neck -->
+          <rect x="65" y="72" width="20" height="16" rx="6" fill="#A66D45" />
+
+          <!-- Head -->
+          <ellipse cx="75" cy="52" rx="26" ry="28" fill="#B57B52" stroke="#3B2418" stroke-width="2" />
+          <!-- Ears -->
+          <circle cx="49" cy="54" r="5" fill="#B57B52" stroke="#3B2418" stroke-width="1.6" />
+          <circle cx="101" cy="54" r="5" fill="#B57B52" stroke="#3B2418" stroke-width="1.6" />
+
+          <!-- Wavy Dark Hair with Subtle Grey Flecks -->
+          <path d="M48 48 Q46 22 75 20 Q104 22 102 48 Q98 34 88 33 Q78 30 68 33 Q55 34 48 48 Z" fill="#1F1A17" stroke="#110E0C" stroke-width="1.6" />
+          <path d="M58 28 Q64 25 68 29" fill="none" stroke="#B8B2A6" stroke-width="1.6" stroke-linecap="round" />
+          <path d="M84 27 Q90 26 94 31" fill="none" stroke="#B8B2A6" stroke-width="1.4" stroke-linecap="round" />
+
+          <!-- Rectangular Dark-Rimmed Glasses -->
+          <rect x="54" y="44" width="18" height="12" rx="3" fill="#FAF5EC" fill-opacity="0.18" stroke="#1F1A17" stroke-width="2.2" />
+          <rect x="78" y="44" width="18" height="12" rx="3" fill="#FAF5EC" fill-opacity="0.18" stroke="#1F1A17" stroke-width="2.2" />
+          <line x1="72" y1="49" x2="78" y2="49" stroke="#1F1A17" stroke-width="2.2" />
+          <!-- Eyes -->
+          <circle cx="63" cy="50" r="2.3" fill="#1F1A17" />
+          <circle cx="87" cy="50" r="2.3" fill="#1F1A17" />
+          <circle cx="63.8" cy="49.2" r="0.8" fill="#FFFFFF" />
+          <circle cx="87.8" cy="49.2" r="0.8" fill="#FFFFFF" />
+
+          <!-- Nose -->
+          <path d="M75 51 Q73 58 76 60" fill="none" stroke="#7A4C2E" stroke-width="1.6" stroke-linecap="round" />
+
+          <!-- Full Rounded Salt-and-Pepper Beard -->
+          <path d="M49 56 Q49 82 75 84 Q101 82 101 56 Q96 64 89 65 Q75 68 61 65 Q54 64 49 56 Z" fill="#2A2623" stroke="#110E0C" stroke-width="1.5" />
+          <!-- Salt-and-pepper flecks -->
+          <path d="M58 70 L60 75 M68 75 L69 79 M80 76 L81 80 M90 70 L92 74 M63 77 L64 79 M86 73 L87 77" stroke="#CFCBC2" stroke-width="1.5" stroke-linecap="round" opacity="0.7" />
+
+          <!-- Warm Toothy Smile -->
+          <path d="M64 63 Q75 72 86 63 Q75 65 64 63 Z" fill="#FFFFFF" stroke="#3B2418" stroke-width="1.2" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Habibah Character (Bottom-Right) — Natural Dark Wavy Hair (No Tudung) & Saree -->
+    <div class="fixed bottom-2 right-2 sm:bottom-4 sm:right-5 flex flex-col items-end pointer-events-auto group">
+      <!-- Speech Bubble -->
+      <div id="habibah-bubble" class="relative mb-1.5 max-w-[190px] sm:max-w-[230px] bg-cream border-2 border-espresso rounded-2xl rounded-br-sm px-3.5 py-2 shadow-lg text-[11px] sm:text-xs font-medium text-espresso leading-snug opacity-0 translate-y-2 transition-all duration-300">
+        <span id="habibah-text">Obviously it’s me!</span>
+        <span class="absolute -bottom-2 right-4 w-3 h-3 bg-cream border-r-2 border-b-2 border-espresso rotate-45"></span>
+      </div>
+
+      <!-- Habibah Animated SVG -->
+      <button id="habibah-btn" type="button" aria-label="Click Habibah for a quote" class="w-24 sm:w-28 lg:w-32 h-auto focus:outline-none hover:scale-105 transition-transform duration-300 cursor-pointer" style="animation: gentleBob 3.9s ease-in-out 0.6s infinite;">
+        <svg viewBox="0 0 150 215" class="w-full h-full drop-shadow-md">
+          <!-- Floating Animated Heart & Sparkle -->
+          <g>
+            <path d="M28 42 C24 36 16 38 18 45 C20 51 28 56 28 56 C28 56 36 51 38 45 C40 38 32 36 28 42 Z" fill="#C94F4F" stroke="#3B2418" stroke-width="1.1">
+              <animateTransform attributeName="transform" type="translate" values="0,0; 0,-6; 0,0" dur="2.8s" repeatCount="indefinite" />
+            </path>
+            <path d="M122 30 L124 36 L130 38 L124 40 L122 46 L120 40 L114 38 L120 36 Z" fill="#C6923A">
+              <animate attributeName="opacity" values="0.35;1;0.35" dur="2.2s" repeatCount="indefinite" />
+            </path>
+          </g>
+
+          <!-- Ground Shadow -->
+          <ellipse cx="75" cy="206" rx="38" ry="6" fill="#3B2418" opacity="0.16" />
+
+          <!-- Natural Dark Wavy Hair (Back Layer flowing softly over shoulders) -->
+          <path d="M44 48 C37 64, 34 86, 40 106 C42 112, 48 114, 52 108 C48 92, 50 74, 54 62 Z" fill="#231915" stroke="#110E0C" stroke-width="1.6" />
+          <path d="M106 48 C113 64, 116 86, 110 106 C108 112, 102 114, 98 108 C102 92, 100 74, 96 62 Z" fill="#231915" stroke="#110E0C" stroke-width="1.6" />
+          <path d="M44 46 C42 20, 108 20, 106 46 C110 68, 104 92, 98 102 L52 102 C46 92, 40 68, 44 46 Z" fill="#1F1612" stroke="#110E0C" stroke-width="1.6" />
+
+          <!-- Ornate Black-and-Gold Floral Saree Skirt -->
+          <path d="M46 92 L104 92 L116 196 Q75 204 34 196 Z" fill="#1E1A18" stroke="#110E0C" stroke-width="2" stroke-linejoin="round" />
+
+          <!-- Rich Red & Gold Embroidered Bottom Saree Border -->
+          <path d="M36 180 Q75 186 114 180 L116 196 Q75 204 34 196 Z" fill="#8C2A2A" stroke="#110E0C" stroke-width="1.4" />
+          <path d="M35 184 Q75 190 115 184" fill="none" stroke="#C6923A" stroke-width="2.2" stroke-dasharray="4 3" />
+          <path d="M34 192 Q75 198 116 192" fill="none" stroke="#E8C574" stroke-width="1.6" />
+
+          <!-- Floral Motifs on Saree -->
+          <g>
+            <circle cx="56" cy="148" r="4" fill="#C94F4F" /><circle cx="56" cy="148" r="1.5" fill="#E8C574" />
+            <circle cx="88" cy="134" r="4.5" fill="#C6923A" /><circle cx="88" cy="134" r="1.6" fill="#FAF5EC" />
+            <circle cx="72" cy="162" r="4" fill="#C94F4F" /><circle cx="72" cy="162" r="1.4" fill="#FAF5EC" />
+            <circle cx="96" cy="166" r="3.8" fill="#C6923A" /><circle cx="96" cy="166" r="1.3" fill="#8C2A2A" />
+            <circle cx="52" cy="168" r="3.2" fill="#E8C574" />
+            <circle cx="64" cy="126" r="3.5" fill="#C94F4F" />
+          </g>
+
+          <!-- Draped Saree Pallu across Shoulder -->
+          <path d="M46 92 L98 92 L112 136 L78 148 L42 104 Z" fill="#231D1A" stroke="#C6923A" stroke-width="1.8" stroke-linejoin="round" />
+          <path d="M46 92 L106 138" fill="none" stroke="#8C2A2A" stroke-width="6" opacity="0.85" />
+          <path d="M46 92 L106 138" fill="none" stroke="#E8C574" stroke-width="1.5" stroke-dasharray="3 3" />
+
+          <!-- Right Arm & Gold Wristwatch -->
+          <path d="M102 96 L116 126 L104 134 L94 108" fill="#C68E68" stroke="#3B2418" stroke-width="1.8" stroke-linejoin="round" />
+          <rect x="103" y="122" width="11" height="5" rx="2" fill="#E8C574" stroke="#7F561A" stroke-width="1" transform="rotate(-18 108 124)" />
+
+          <!-- Left Arm -->
+          <path d="M48 96 L35 128 L46 134 L56 108" fill="#C68E68" stroke="#3B2418" stroke-width="1.8" stroke-linejoin="round" />
+
+          <!-- Neck -->
+          <rect x="66" y="72" width="18" height="16" rx="6" fill="#B87E58" />
+
+          <!-- Warm Oval Face -->
+          <ellipse cx="75" cy="54" rx="23" ry="25" fill="#C68E68" stroke="#3B2418" stroke-width="2" />
+          <!-- Soft Blush -->
+          <ellipse cx="59" cy="60" rx="5" ry="2.8" fill="#D97B7B" opacity="0.38" />
+          <ellipse cx="91" cy="60" rx="5" ry="2.8" fill="#D97B7B" opacity="0.38" />
+
+          <!-- Natural Dark Wavy Hair (Front Parted Layers Framing Face) -->
+          <path d="M51 54 C49 36, 61 27, 75 29 C70 36, 58 43, 52 60 Z" fill="#2A1E19" stroke="#110E0C" stroke-width="1.4" />
+          <path d="M99 54 C101 36, 89 27, 75 29 C80 36, 92 43, 98 60 Z" fill="#2A1E19" stroke="#110E0C" stroke-width="1.4" />
+          <!-- Soft Center Part & Wavy Highlight -->
+          <path d="M75 27 L75 33" stroke="#110E0C" stroke-width="1.3" stroke-linecap="round" />
+          <path d="M56 41 Q64 34 72 34" fill="none" stroke="#4D3A31" stroke-width="1.4" stroke-linecap="round" opacity="0.7" />
+          <path d="M94 41 Q86 34 78 34" fill="none" stroke="#4D3A31" stroke-width="1.4" stroke-linecap="round" opacity="0.7" />
+
+          <!-- Eyebrows -->
+          <path d="M60 46 Q65 43 70 46" fill="none" stroke="#2A1E19" stroke-width="1.8" stroke-linecap="round" />
+          <path d="M80 46 Q85 43 90 46" fill="none" stroke="#2A1E19" stroke-width="1.8" stroke-linecap="round" />
+
+          <!-- Warm Smiling Eyes -->
+          <circle cx="65" cy="52" r="2.6" fill="#1F1A17" />
+          <circle cx="85" cy="52" r="2.6" fill="#1F1A17" />
+          <circle cx="65.8" cy="51.1" r="0.9" fill="#FFFFFF" />
+          <circle cx="85.8" cy="51.1" r="0.9" fill="#FFFFFF" />
+
+          <!-- Nose -->
+          <path d="M75 54 Q73 59 76 61" fill="none" stroke="#8C5938" stroke-width="1.5" stroke-linecap="round" />
+
+          <!-- Warm Smile -->
+          <path d="M66 65 Q75 73 84 65" fill="none" stroke="#7A2E2E" stroke-width="2.2" stroke-linecap="round" />
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Subtle Toggle Pill for Mascots -->
+  <button id="toggle-mascots" type="button" class="fixed bottom-3 right-3 sm:bottom-4 sm:right-4 z-50 px-3 py-1.5 rounded-full bg-cream/90 backdrop-blur-sm border border-borderWarm text-[11px] font-medium text-espresso shadow-sm hover:bg-parchment transition-colors hidden sm:inline-flex items-center gap-1.5" title="Show or hide AJ & Habibah">
+    <span id="toggle-mascots-label">Hide Hosts</span>
+  </button>
 
   <script>
-    // Footer Year
-    document.getElementById('year').textContent = new Date().getFullYear();
+    // =========================================================================
+    // 1. POPULATE PRINT-STYLE MENU BOARD (Exact SGD Prices)
+    // =========================================================================
+    const menuData = {
+      tea: [
+        { name: 'TEH O', price: '1.8 / 2.5' },
+        { name: 'TEH TARIK', price: '2 / 2.5', crown: true },
+        { name: 'TEH C', price: '2.2 / 3' },
+        { name: 'HALIA O', price: '2 / 2.5' },
+        { name: 'TEH O HALIA', price: '2.5 / 3' },
+        { name: 'TEH HALIA', price: '2.5 / 3', crown: true },
+        { name: 'GINGER LIME', price: '2.5 / 3' },
+        { name: 'INDIAN TEA', price: '2.5 / 3' },
+        { name: 'LIME TEA', price: '2.5 / 3' },
+        { name: 'MASALA CHAI', price: '3 / 3.5', crown: true }
+      ],
+      coffee: [
+        { name: 'KOPI O', price: '1.8 / 2.5' },
+        { name: 'KOPI', price: '2 / 2.5' },
+        { name: 'KOPI C', price: '2.2 / 3' },
+        { name: 'KOPI O HALIA', price: '2.5 / 3' },
+        { name: 'KOPI HALIA', price: '2.5 / 3' },
+        { name: 'SUKUMALLI', price: '2.5 / -', crown: true },
+        { name: 'FILTER COFFEE', price: '3 / 3.5', crown: true },
+        { name: 'BRU COFFEE', price: '3 / 3.5', crown: true },
+        { name: 'NESCAFE', price: '3 / 3.5' }
+      ],
+      others: [
+        { name: 'MILO', price: '3 / 3.5' },
+        { name: 'HORLICKS', price: '3 / 3.5' },
+        { name: 'BADAM MILK', price: '3 / 3.5' },
+        { name: 'YUENYEUNG', price: '2.2 / 3' },
+        { name: 'ICE NANNARI', price: '- / 3' },
+        { name: 'ICE BANDUNG', price: '- / 3' },
+        { name: 'ICE COFFEE', price: '- / 3' },
+        { name: 'CINO', price: '3 / 3.5' },
+        { name: 'HONEY LIME', price: '3 / 3.5' }
+      ]
+    };
 
-    // Scroll-fading Hero & Sticky Navbar
-    const heroBg = document.getElementById('hero-bg');
-    const heroSection = document.getElementById('hero');
-    const navbar = document.getElementById('navbar');
+    function renderMenuColumn(elementId, items) {
+      const ul = document.getElementById(elementId);
+      if (!ul) return;
+      ul.innerHTML = items.map(item => `
+        <li class="flex items-baseline text-espresso font-medium">
+          <span class="tracking-wide">${item.name}${item.crown ? ' <span class="text-gold" title="Signature">👑</span>' : ''}</span>
+          <span class="menu-leader"></span>
+          <span class="font-mono text-xs sm:text-sm font-semibold text-espresso/90 whitespace-nowrap">${item.price}</span>
+        </li>
+      `).join('');
+    }
+
+    renderMenuColumn('menu-tea', menuData.tea);
+    renderMenuColumn('menu-coffee', menuData.coffee);
+    renderMenuColumn('menu-others', menuData.others);
+
+    // =========================================================================
+    // 2. SCROLL ANIMATIONS (Hero Fade, Nav Style, Cup Zoom, Menu Scroll Unfurl)
+    // =========================================================================
+    const topNav = document.getElementById('top-nav');
     const navBrand = document.getElementById('nav-brand');
     const navLinks = document.getElementById('nav-links');
+    const heroBg = document.getElementById('hero-bg');
+    const cupSection = document.getElementById('cup-zoom');
+    const sketchCupSvg = document.getElementById('sketch-cup-svg');
+    const cupMilestones = document.querySelectorAll('.cup-milestone');
+    const cupDots = document.querySelectorAll('.cup-dot');
+    const menuSection = document.getElementById('menu');
+    const menuScrollBody = document.getElementById('menu-scroll-body');
 
-    let ticking = false;
-    function onScroll() {
+    function handleScrollAnimations() {
       const scrollY = window.scrollY;
-      const heroHeight = heroSection.offsetHeight || window.innerHeight;
-      const progress = Math.min(Math.max(scrollY / (heroHeight * 0.85), 0), 1);
+      const winH = window.innerHeight;
 
-      heroBg.style.opacity = Math.max(1 - progress, 0).toFixed(3);
-      heroBg.style.transform = `translate3d(0, ${progress * 26}px, 0) scale(${1 + progress * 0.04})`;
+      // Hero background slow fade & subtle parallax
+      const heroOpacity = Math.max(0, 1 - scrollY / (winH * 0.9));
+      heroBg.style.opacity = heroOpacity;
+      heroBg.style.transform = `translateY(${scrollY * 0.28}px) scale(${1 + scrollY * 0.00025})`;
 
-      if (scrollY > 60) {
-        navbar.classList.add('nav-scrolled');
+      // Sticky nav contrast switch
+      if (scrollY > winH * 0.75) {
+        topNav.classList.add('bg-cream/95', 'backdrop-blur-md', 'shadow-sm', 'border-b', 'border-borderWarm');
         navBrand.classList.replace('text-cream', 'text-espresso');
-        navLinks.classList.replace('text-cream/95', 'text-espresso/90');
+        navLinks.classList.replace('text-cream/90', 'text-espresso/80');
       } else {
-        navbar.classList.remove('nav-scrolled');
+        topNav.classList.remove('bg-cream/95', 'backdrop-blur-md', 'shadow-sm', 'border-b', 'border-borderWarm');
         navBrand.classList.replace('text-espresso', 'text-cream');
-        navLinks.classList.replace('text-espresso/90', 'text-cream/95');
+        navLinks.classList.replace('text-espresso/80', 'text-cream/90');
       }
-      ticking = false;
-    }
 
-    window.addEventListener('scroll', () => {
-      if (!ticking) {
-        window.requestAnimationFrame(onScroll);
-        ticking = true;
-      }
-    }, { passive: true });
-    onScroll();
+      // Top-down Sketch Cup Zoom
+      const cupRect = cupSection.getBoundingClientRect();
+      const cupTotal = cupSection.offsetHeight - winH;
+      const cupProgress = Math.min(1, Math.max(0, -cupRect.top / cupTotal));
 
-    // Gentle Scroll Reveal
-    const observer = new IntersectionObserver((entries, obs) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
-          obs.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.1, rootMargin: '0px 0px -30px 0px' });
-    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+      const scale = 1 + cupProgress * 1.15;
+      sketchCupSvg.style.transform = `scale(${scale})`;
 
-    // Render 3-Column Print Menu Board (All exact SGD prices)
-    const menuData = [
-      {
-        title: 'TEA',
-        items: [
-          { name: 'Teh O', hot: '$1.80', cold: '$2.50', sig: false },
-          { name: 'Teh Tarik', hot: '$2.00', cold: '$2.50', sig: true },
-          { name: 'Teh C', hot: '$2.20', cold: '$3.00', sig: false },
-          { name: 'Halia O', hot: '$2.00', cold: '$2.50', sig: false },
-          { name: 'Teh O Halia', hot: '$2.50', cold: '$3.00', sig: false },
-          { name: 'Teh Halia', hot: '$2.50', cold: '$3.00', sig: true },
-          { name: 'Ginger Lime', hot: '$2.50', cold: '$3.00', sig: false },
-          { name: 'Indian Tea', hot: '$2.50', cold: '$3.00', sig: false },
-          { name: 'Lime Tea', hot: '$2.50', cold: '$3.00', sig: false },
-          { name: 'Masala Chai', hot: '$3.00', cold: '$3.50', sig: true },
-        ]
-      },
-      {
-        title: 'COFFEE',
-        items: [
-          { name: 'Kopi O', hot: '$1.80', cold: '$2.50', sig: false },
-          { name: 'Kopi', hot: '$2.00', cold: '$2.50', sig: false },
-          { name: 'Kopi C', hot: '$2.20', cold: '$3.00', sig: false },
-          { name: 'Kopi O Halia', hot: '$2.50', cold: '$3.00', sig: false },
-          { name: 'Kopi Halia', hot: '$2.50', cold: '$3.00', sig: false },
-          { name: 'Sukumalli', hot: '$2.50', cold: '—', sig: true },
-          { name: 'Filter Coffee', hot: '$3.00', cold: '$3.50', sig: true },
-          { name: 'Bru Coffee', hot: '$3.00', cold: '$3.50', sig: true },
-          { name: 'Nescafe', hot: '$3.00', cold: '$3.50', sig: false },
-        ]
-      },
-      {
-        title: 'OTHERS',
-        items: [
-          { name: 'Milo', hot: '$3.00', cold: '$3.50', sig: false },
-          { name: 'Horlicks', hot: '$3.00', cold: '$3.50', sig: false },
-          { name: 'Badam Milk', hot: '$3.00', cold: '$3.50', sig: false },
-          { name: 'Yuenyeung', hot: '$2.20', cold: '$3.00', sig: false },
-          { name: 'Ice Nannari', hot: '—', cold: '$3.00', sig: false },
-          { name: 'Ice Bandung', hot: '—', cold: '$3.00', sig: false },
-          { name: 'Ice Coffee Cino', hot: '—', cold: '$3.00', sig: false },
-          { name: 'Honey Lime', hot: '$3.00', cold: '$3.50', sig: false },
-        ]
-      }
-    ];
-
-    const crownSVG = `<svg class="w-3.5 h-3.5 text-gold fill-gold inline-block ml-1 -mt-0.5 shrink-0" viewBox="0 0 24 24" aria-label="Signature"><path d="M2.5 18.5L4 7.5l5 4.5 3-6.5 3 6.5 5-4.5 1.5 11h-19z"/></svg>`;
-    const menuContainer = document.getElementById('menu-columns');
-    menuContainer.innerHTML = menuData.map(col => `
-      <div>
-        <div class="flex items-end justify-between border-b-2 border-espresso pb-2 mb-4">
-          <h4 class="font-display text-xl font-semibold tracking-wide text-espresso">${col.title}</h4>
-          <span class="text-[10px] font-semibold tracking-[0.14em] uppercase text-caramel">Hot / Cold</span>
-        </div>
-        <ul class="space-y-3">
-          ${col.items.map(item => `
-            <li class="flex items-baseline text-sm">
-              <span class="font-medium text-espresso whitespace-nowrap inline-flex items-center">
-                ${item.name}${item.sig ? crownSVG : ''}
-              </span>
-              <span class="menu-leader"></span>
-              <span class="font-serif text-[13px] text-roast whitespace-nowrap tabular-nums">
-                ${item.hot} <span class="text-gold/80 mx-0.5">/</span> ${item.cold}
-              </span>
-            </li>
-          `).join('')}
-        </ul>
-      </div>
-    `).join('');
-
-    // =========================================================================
-    // MAKE YOUR OWN COFFEE — Interactive Recipe Builder & Live SVG Cup Preview
-    // =========================================================================
-    const state = {
-      style: 'Hot',
-      base: 'South Indian Filter Coffee',
-      milk: 'Condensed Milk (Sweet)',
-      spices: [],
-      sweetness: 'Regular (100%)',
-      strength: 'Double Frothy Pull'
-    };
-
-    const baseColors = {
-      'South Indian Filter Coffee': '#59331B',
-      'Bru Coffee': '#6B3E22',
-      'Kopi (Nanyang Roast)': '#442614',
-      'Nescafe': '#784A2C',
-      'Half Tea / Half Coffee (Yuenyeung)': '#945B32'
-    };
-
-    const milkBlend = {
-      'Condensed Milk (Sweet)': 0.25,
-      'Evaporated Milk (C)': 0.22,
-      'Fresh Milk': 0.35,
-      'Badam Milk': 0.42,
-      'Kosong (No Milk)': 0
-    };
-
-    function hexToRgb(hex) {
-      const num = parseInt(hex.slice(1), 16);
-      return [(num >> 16) & 255, (num >> 8) & 255, num & 255];
-    }
-
-    function blendColor(hex1, hex2, ratio) {
-      const [r1, g1, b1] = hexToRgb(hex1);
-      const [r2, g2, b2] = hexToRgb(hex2);
-      const r = Math.round(r1 + (r2 - r1) * ratio);
-      const g = Math.round(g1 + (g2 - g1) * ratio);
-      const b = Math.round(b1 + (b2 - b1) * ratio);
-      return `rgb(${r}, ${g}, ${b})`;
-    }
-
-    function updateCupPreview() {
-      const baseHex = baseColors[state.base] || '#59331B';
-      const ratio = milkBlend[state.milk] ?? 0.25;
-      const liquidColor = state.spices.includes('Milo Powder')
-        ? blendColor(blendColor(baseHex, '#EAD8BF', ratio), '#3E2518', 0.22)
-        : blendColor(baseHex, state.milk === 'Badam Milk' ? '#F3DFB4' : '#EEDAC0', ratio);
-
-      document.getElementById('svg-liquid').setAttribute('fill', liquidColor);
-
-      // Hot vs Iced visuals
-      const isIced = state.style === 'Iced';
-      document.getElementById('svg-steam').style.display = isIced ? 'none' : 'block';
-      document.getElementById('svg-ice').style.display = isIced ? 'block' : 'none';
-      document.getElementById('svg-straw').style.display = isIced ? 'block' : 'none';
-
-      // Foam height based on Pull Strength
-      const foamEl = document.getElementById('svg-foam');
-      const foamHeight = state.strength === 'Single Pull' ? 12 : state.strength === 'Double Frothy Pull' ? 24 : 32;
-      foamEl.setAttribute('height', foamHeight);
-      foamEl.setAttribute('fill', state.milk === 'Kosong (No Milk)' ? '#B88D69' : '#EFE0C6');
-
-      // Spice flecks visibility
-      document.getElementById('svg-spices').style.opacity = state.spices.length > 0 ? '1' : '0';
-
-      // Update Summary Text
-      document.getElementById('sum-style').textContent = state.style;
-      document.getElementById('sum-strength').textContent = state.strength;
-      document.getElementById('sum-base').textContent = state.base;
-      document.getElementById('sum-milk').textContent = state.milk;
-      document.getElementById('sum-sweet').textContent = state.sweetness;
-      document.getElementById('sum-spices').textContent = state.spices.length ? state.spices.join(', ') : 'None yet';
-
-      const customName = document.getElementById('drink-name').value.trim();
-      document.getElementById('preview-title').textContent = customName || 'Your Custom Brew';
-    }
-
-    // Single-select groups
-    document.querySelectorAll('[data-group]').forEach(group => {
-      const key = group.getAttribute('data-group');
-      group.querySelectorAll('.choice-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-          group.querySelectorAll('.choice-btn').forEach(b => b.classList.remove('active'));
-          btn.classList.add('active');
-          state[key] = btn.getAttribute('data-value');
-          updateCupPreview();
-        });
-      });
-    });
-
-    // Multi-select spices
-    document.querySelectorAll('#spices-group .choice-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const spice = btn.getAttribute('data-spice');
-        btn.classList.toggle('active');
-        if (btn.classList.contains('active')) {
-          if (!state.spices.includes(spice)) state.spices.push(spice);
+      const activeIdx = Math.min(3, Math.floor(cupProgress * 4));
+      cupMilestones.forEach((el, idx) => {
+        if (cupProgress > 0.03 && idx === activeIdx) {
+          el.classList.add('is-active');
         } else {
-          state.spices = state.spices.filter(s => s !== spice);
+          el.classList.remove('is-active');
         }
-        updateCupPreview();
       });
-    });
+      cupDots.forEach((dot, idx) => {
+        if (idx === activeIdx) {
+          dot.classList.add('bg-espresso', 'w-6');
+          dot.classList.remove('bg-espresso/25', 'w-2');
+        } else {
+          dot.classList.remove('bg-espresso', 'w-6');
+          dot.classList.add('bg-espresso/25', 'w-2');
+        }
+      });
 
-    document.getElementById('drink-name').addEventListener('input', updateCupPreview);
+      // Menu Scroll Unfurl
+      const menuRect = menuSection.getBoundingClientRect();
+      const unfurlProgress = Math.min(1, Math.max(0, (winH - menuRect.top) / (winH * 0.95)));
+      menuScrollBody.style.maxHeight = `${Math.round(unfurlProgress * 1100)}px`;
+    }
 
-    // Community Creations (localStorage persistence)
-    const STORAGE_KEY = 'ajs_community_creations_v1';
-    const seedCreations = [
+    window.addEventListener('scroll', handleScrollAnimations, { passive: true });
+    window.addEventListener('resize', handleScrollAnimations);
+    handleScrollAnimations();
+
+    // =========================================================================
+    // 3. INTERACTIVE "MAKE YOUR OWN COFFEE" BUILDER & COMMUNITY CREATIONS
+    // =========================================================================
+    const builderForm = document.getElementById('coffee-builder-form');
+    const drinkNameInput = document.getElementById('drink-name');
+    const creatorNameInput = document.getElementById('creator-name');
+    const baseSelect = document.getElementById('base-select');
+    const milkSelect = document.getElementById('milk-select');
+    const sweetnessSelect = document.getElementById('sweetness-select');
+    const tempSelect = document.getElementById('temp-select');
+    const previewDrinkName = document.getElementById('preview-drink-name');
+    const previewLiquid = document.getElementById('preview-liquid');
+    const previewSteam = document.getElementById('preview-steam');
+    const previewIce = document.getElementById('preview-ice');
+    const previewSummary = document.getElementById('preview-summary');
+    const creationsList = document.getElementById('creations-list');
+    const toastBox = document.getElementById('toast-box');
+    const toastMsg = document.getElementById('toast-msg');
+
+    const defaultCreations = [
       {
-        name: 'Suntec Morning Kick',
-        creator: 'Ramesh',
-        style: 'Hot',
-        base: 'South Indian Filter Coffee',
-        milk: 'Condensed Milk (Sweet)',
-        spices: ['Fresh Crushed Ginger (Halia)', 'Cardamom & Masala Spice'],
-        sweetness: 'Siu Dai (50%)',
-        strength: 'Extra Thick (Gao)',
-        note: 'Perfect before a busy weekday morning.'
-      },
-      {
-        name: 'Chilled Badam Bru',
-        creator: 'Aishah',
-        style: 'Iced',
-        base: 'Bru Coffee',
-        milk: 'Badam Milk',
-        spices: ['Pinch of Cinnamon'],
-        sweetness: 'Regular (100%)',
-        strength: 'Double Frothy Pull',
-        note: 'Nutty, creamy, and refreshing in the afternoon.'
+        name: 'Meigan Pickled Cloud',
+        creator: 'Meigan',
+        base: 'Masala Chai',
+        milk: 'No Milk (O)',
+        sweetness: 'Kosong (No Sugar)',
+        temp: 'Iced (Peng)',
+        extras: ['Fresh Ginger (Halia)', 'Milo Dust', 'Honey', 'Cardamom', 'Badam (Almond)']
       }
     ];
 
-    function loadCreations() {
+    function getCreations() {
       try {
-        const saved = localStorage.getItem(STORAGE_KEY);
-        return saved ? JSON.parse(saved) : seedCreations;
-      } catch (e) {
-        return seedCreations;
+        const saved = JSON.parse(localStorage.getItem('ajs_custom_drinks'));
+        return Array.isArray(saved) && saved.length ? saved : defaultCreations;
+      } catch {
+        return defaultCreations;
       }
     }
 
     function saveCreations(list) {
       try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
-      } catch (e) {
-        // Ignore storage quota errors
+        localStorage.setItem('ajs_custom_drinks', JSON.stringify(list));
+      } catch {
+        // Ignore storage restrictions
       }
     }
 
-    function escapeHtml(str) {
-      return String(str).replace(/[&<>"']/g, m => ({
-        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-      }[m]));
+    function updateBuilderPreview() {
+      const selectedOption = baseSelect.options[baseSelect.selectedIndex];
+      const baseColor = selectedOption.getAttribute('data-color') || '#4B2C1B';
+      const extras = Array.from(builderForm.querySelectorAll('input[type="checkbox"]:checked')).map(cb => cb.value);
+      const isIced = tempSelect.value.includes('Iced');
+
+      previewDrinkName.textContent = drinkNameInput.value.trim() || 'Your Custom Creation';
+      previewLiquid.setAttribute('fill', baseColor);
+      previewSteam.style.opacity = isIced ? '0' : '1';
+      previewIce.style.opacity = isIced ? '1' : '0';
+
+      previewSummary.textContent =
+        `${baseSelect.value} · ${milkSelect.value} · ${sweetnessSelect.value} · ${tempSelect.value}` +
+        (extras.length ? ` · Extras: ${extras.join(', ')}` : '');
     }
 
-    function renderBoard() {
-      const list = loadCreations();
-      const board = document.getElementById('community-board');
-      board.innerHTML = list.slice(0, 6).map(item => `
-        <article class="bg-cream border border-borderWarm rounded-xl p-5 shadow-sm flex flex-col justify-between gap-3">
-          <div>
-            <div class="flex items-start justify-between gap-2">
-              <h4 class="font-serif text-lg font-medium text-espresso">${escapeHtml(item.name)}</h4>
-              <span class="text-[10px] uppercase tracking-wider px-2 py-0.5 rounded-full bg-parchment text-caramel font-semibold shrink-0">${escapeHtml(item.style)}</span>
-            </div>
-            <p class="text-xs text-taupe mt-1">by <span class="font-medium text-roast">${escapeHtml(item.creator)}</span></p>
-            <p class="text-xs text-roast/90 mt-3 leading-relaxed">
-              ${escapeHtml(item.base)} &bull; ${escapeHtml(item.milk)} &bull; ${escapeHtml(item.sweetness)} &bull; ${escapeHtml(item.strength)}
-            </p>
-            ${item.spices && item.spices.length ? `<p class="text-[11px] text-caramel mt-1.5">+ ${item.spices.map(escapeHtml).join(', ')}</p>` : ''}
+    function renderCreations() {
+      const items = getCreations();
+      creationsList.innerHTML = items.map(item => `
+        <article class="bg-parchment/55 border border-borderWarm rounded-2xl p-5 shadow-sm hover:shadow-md transition-shadow">
+          <div class="flex items-start justify-between gap-2 mb-2">
+            <h4 class="font-serif text-xl font-bold text-espresso leading-snug">${item.name}</h4>
+            <span class="text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full bg-cream border border-borderWarm text-caramel whitespace-nowrap">${item.temp.includes('Iced') ? 'Iced' : 'Hot'}</span>
           </div>
-          ${item.note ? `<p class="text-xs italic text-taupe border-t border-borderWarm/70 pt-2.5">“${escapeHtml(item.note)}”</p>` : ''}
+          <p class="text-xs text-espresso/60 mb-3">Crafted by <span class="font-medium text-espresso">${item.creator || 'A Regular'}</span></p>
+          <p class="text-xs text-espresso/80 leading-relaxed">${item.base} · ${item.milk} · ${item.sweetness}</p>
+          ${item.extras && item.extras.length ? `<p class="text-[11px] text-caramel font-medium mt-2">+ ${item.extras.join(', ')}</p>` : ''}
         </article>
       `).join('');
     }
 
-    // Handle Form Submission
-    document.getElementById('recipe-form').addEventListener('submit', (e) => {
-      e.preventDefault();
-      const name = document.getElementById('drink-name').value.trim();
-      const creator = document.getElementById('creator-name').value.trim();
-      const note = document.getElementById('special-note').value.trim();
-      if (!name || !creator) return;
+    function showToast(message) {
+      toastMsg.textContent = message;
+      toastBox.classList.remove('translate-y-24', 'opacity-0');
+      toastBox.classList.add('translate-y-0', 'opacity-100');
+      setTimeout(() => {
+        toastBox.classList.add('translate-y-24', 'opacity-0');
+        toastBox.classList.remove('translate-y-0', 'opacity-100');
+      }, 3600);
+    }
 
-      const entry = {
+    builderForm.addEventListener('input', updateBuilderPreview);
+    builderForm.addEventListener('change', updateBuilderPreview);
+
+    builderForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = drinkNameInput.value.trim();
+      if (!name) return;
+
+      const extras = Array.from(builderForm.querySelectorAll('input[type="checkbox"]:checked')).map(cb => cb.value);
+      const newDrink = {
         name,
-        creator,
-        style: state.style,
-        base: state.base,
-        milk: state.milk,
-        spices: [...state.spices],
-        sweetness: state.sweetness,
-        strength: state.strength,
-        note
+        creator: creatorNameInput.value.trim() || 'Guest',
+        base: baseSelect.value,
+        milk: milkSelect.value,
+        sweetness: sweetnessSelect.value,
+        temp: tempSelect.value,
+        extras
       };
 
-      const list = loadCreations();
-      list.unshift(entry);
-      saveCreations(list);
-      renderBoard();
-
-      // Show confirmation ticket
-      const ticket = document.getElementById('confirmation-ticket');
-      document.getElementById('ticket-title').textContent = entry.name;
-      document.getElementById('ticket-by').textContent = `Submitted by ${entry.creator}`;
-      document.getElementById('ticket-details').textContent =
-        `${entry.style} ${entry.base} with ${entry.milk}, ${entry.sweetness}, ${entry.strength}` +
-        (entry.spices.length ? ` + ${entry.spices.join(', ')}` : '') + '.';
-      document.getElementById('ticket-note').textContent = entry.note ? `Note for AJ's Team: “${entry.note}”` : 'Added to the Recent Community Creations board below.';
-      ticket.classList.remove('hidden');
-      ticket.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-
-      // Reset text fields
-      document.getElementById('drink-name').value = '';
-      document.getElementById('special-note').value = '';
-      updateCupPreview();
+      const current = getCreations();
+      current.unshift(newDrink);
+      saveCreations(current.slice(0, 9));
+      renderCreations();
+      builderForm.reset();
+      updateBuilderPreview();
+      showToast(`"${name}" sent to AJ’s team!`);
     });
 
-    // Initial render
-    updateCupPreview();
-    renderBoard();
+    updateBuilderPreview();
+    renderCreations();
+
+    // =========================================================================
+    // 4. SCROLL-REACTIVE MASCOT DIALOGUES & CLICK QUIPS
+    // =========================================================================
+    const ajBubble = document.getElementById('aj-bubble');
+    const ajText = document.getElementById('aj-text');
+    const habibahBubble = document.getElementById('habibah-bubble');
+    const habibahText = document.getElementById('habibah-text');
+    const mascotContainer = document.getElementById('mascot-container');
+    const toggleBtn = document.getElementById('toggle-mascots');
+    const toggleLabel = document.getElementById('toggle-mascots-label');
+
+    const sectionDialogues = {
+      hero: {
+        aj: 'I make the best pulled coffee at Suntec!',
+        habibah: 'Obviously it’s me! Don’t listen to him.'
+      },
+      'cup-zoom': {
+        aj: 'Started back in 2002 in the old Carrefour basement.',
+        habibah: 'Five tea dusts, pulled with patience every single day.'
+      },
+      story: {
+        aj: 'Every cup is about community and giving back to society.',
+        habibah: 'That’s the heart of our little corner stall.'
+      },
+      owner: {
+        aj: 'Yes, I played the tough guy on TV!',
+        habibah: 'In real life he’s just a softie who loves making tea.'
+      },
+      menu: {
+        aj: 'Look for the little gold crowns on the scroll!',
+        habibah: 'Teh Halia and Masala Chai are always my picks.'
+      },
+      builder: {
+        aj: 'Mix your own drink and send it to us!',
+        habibah: 'If it’s tasty, we might just pull one for you!'
+      }
+    };
+
+    const ajQuips = [
+      'Pulled high, never rushed!',
+      'Want less sweet? Just say siu dai!',
+      'Drop by #B1-141 anytime.',
+      'Curry puffs taste best warm with teh tarik.'
+    ];
+    const habibahQuips = [
+      'He only says his coffee is better!',
+      'Thank you for supporting our little stall.',
+      'A warm cup fixes almost any morning.',
+      'Try the Bru Coffee iced!'
+    ];
+
+    let activeSection = 'hero';
+    let hideBubbleTimers = {};
+
+    function showSpeech(who, text, duration = 6500) {
+      const bubble = who === 'aj' ? ajBubble : habibahBubble;
+      const label = who === 'aj' ? ajText : habibahText;
+      label.textContent = text;
+      bubble.classList.remove('opacity-0', 'translate-y-2');
+      bubble.classList.add('opacity-100', 'translate-y-0');
+
+      clearTimeout(hideBubbleTimers[who]);
+      hideBubbleTimers[who] = setTimeout(() => {
+        bubble.classList.add('opacity-0', 'translate-y-2');
+        bubble.classList.remove('opacity-100', 'translate-y-0');
+      }, duration);
+    }
+
+    const sectionObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting && sectionDialogues[entry.target.id] && entry.target.id !== activeSection) {
+          activeSection = entry.target.id;
+          const d = sectionDialogues[activeSection];
+          showSpeech('aj', d.aj, 5500);
+          setTimeout(() => showSpeech('habibah', d.habibah, 5500), 650);
+        }
+      });
+    }, { threshold: 0.35 });
+
+    Object.keys(sectionDialogues).forEach(id => {
+      const el = document.getElementById(id);
+      if (el) sectionObserver.observe(el);
+    });
+
+    // Initial greeting on load
+    setTimeout(() => {
+      showSpeech('aj', sectionDialogues.hero.aj, 6000);
+      setTimeout(() => showSpeech('habibah', sectionDialogues.hero.habibah, 6000), 750);
+    }, 900);
+
+    // Clickable bonus quips
+    document.getElementById('aj-btn').addEventListener('click', () => {
+      showSpeech('aj', ajQuips[Math.floor(Math.random() * ajQuips.length)], 4500);
+    });
+    document.getElementById('habibah-btn').addEventListener('click', () => {
+      showSpeech('habibah', habibahQuips[Math.floor(Math.random() * habibahQuips.length)], 4500);
+    });
+
+    // Toggle show/hide hosts
+    let mascotsVisible = true;
+    toggleBtn.addEventListener('click', () => {
+      mascotsVisible = !mascotsVisible;
+      mascotContainer.style.opacity = mascotsVisible ? '1' : '0';
+      mascotContainer.style.visibility = mascotsVisible ? 'visible' : 'hidden';
+      toggleLabel.textContent = mascotsVisible ? 'Hide Hosts' : 'Show Hosts';
+    });
   </script>
 </body>
 </html>
